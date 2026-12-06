@@ -1,0 +1,32 @@
+'use client';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+export default function FormCard({ id, title, type, fields, button, note, file, wide }) {
+  const [state, setState] = useState({ s: 'idle', m: '' });
+  const submit = async (e) => {
+    e.preventDefault(); setState({ s: 'busy', m: '' });
+    const form = e.target, fd = new FormData(form); fd.append('type', type);
+    try {
+      const r = await fetch('/api/submit', { method: 'POST', body: fd }); const d = await r.json();
+      if (!r.ok) throw new Error(d.error);
+      form.reset(); setState({ s: 'ok', m: 'জমা হয়েছে। আমরা শীঘ্রই যোগাযোগ করব।' });
+    } catch (er) { setState({ s: 'err', m: er.message || 'আবার চেষ্টা করুন' }); }
+  };
+  return (
+    <form id={id} className={`card ${wide ? 'wide' : ''}`} onSubmit={submit}>
+      <h2>{title}</h2>
+      <div className="grid">
+        {fields.map((f) => (
+          <label key={f.name} className={f.full ? 'full' : ''}>{f.label}
+            {f.type === 'select' ? <select name={f.name}>{f.options.map((o) => <option key={o}>{o}</option>)}</select>
+              : f.type === 'textarea' ? <textarea name={f.name} rows={3} placeholder={f.ph} />
+              : <input name={f.name} type={f.type || 'text'} placeholder={f.ph} required={f.req} />}
+          </label>))}
+        {file && <label className="full drop">{file}<input type="file" name="file" accept="image/*,application/pdf" /></label>}
+      </div>
+      {note && <p className="note">{note}</p>}
+      <button className="btn" disabled={state.s === 'busy'}>{state.s === 'busy' ? 'পাঠানো হচ্ছে…' : button}</button>
+      <AnimatePresence>{state.m && <motion.p key={state.m} className={state.s === 'ok' ? 'ok' : 'err'} role="status"
+        initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0 }}>{state.m}</motion.p>}</AnimatePresence>
+    </form>);
+}
