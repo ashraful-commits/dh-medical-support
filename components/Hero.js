@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import gsap from 'gsap';
 const stats = [['২৪/৭', 'ডিজিটাল তথ্য অ্যাক্সেস'], ['১ জায়গায়', 'রিপোর্ট ও প্রেসক্রিপশন'], ['ভিডিও', 'ডাক্তার কনসাল্টেশন'], ['Family', 'অনুমোদিত পরিবারের অ্যাক্সেস']];
 export default function Hero() {
@@ -20,7 +21,7 @@ export default function Hero() {
         <p className="tag">আপনার পরিবারের স্বাস্থ্যসেবায় পাশে</p>
         <h1 className="h1"><div className="mask"><span>চিকিৎসার তথ্য থাকুক</span></div><div className="mask"><span>পরিবারের হাতের নাগালে</span></div></h1>
         <p className="hero-sub">রিপোর্ট, প্রেসক্রিপশন, ডাক্তার, রোগীর পরিচর্যা ও পরিবারের আপডেট—একটি ডিজিটাল প্ল্যাটফর্মে। বাংলাদেশে রোগী, বিদেশে থাকা পরিবার—সবার জন্য সহজ সংযোগ।</p>
-        <div className="hero-cta"><a className="btn light" href="#report">রিপোর্ট আপলোড করুন</a><a className="btn ghost" href="#doctor">ডাক্তারের অ্যাপয়েন্টমেন্ট</a></div>
+        <div className="hero-cta"><Link className="btn light" href="/report">রিপোর্ট আপলোড করুন</Link><Link className="btn ghost" href="/doctor">ডাক্তারের অ্যাপয়েন্টমেন্ট</Link></div>
         <svg className="pulse" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 30 H210 L235 8 L265 52 L290 30 H600" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="600" />
         </svg>
