@@ -933,7 +933,7 @@ label.check input{width:18px;height:18px;min-height:18px;padding:0;box-shadow:no
 /* home page sections */
 .svcs-section{padding:24px 0 16px}
 .features-section{padding:48px 0;background:linear-gradient(180deg,#fbfdfb 0%,#fff 100%);margin:24px -16px;padding-left:16px;padding-right:16px;border-top:1px solid #eef2f5;border-bottom:1px solid #eef2f5}
-.features-head{text-align:center;max-width:720px;margin:0 auto 32px}
+.features-head{text-align:center;max-width:720px;margin:0 auto 16px}
 .features-head .sec{margin-bottom:8px}
 .features-sub{color:var(--mut);font-size:1rem;line-height:1.7}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
