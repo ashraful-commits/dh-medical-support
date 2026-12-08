@@ -1,15 +1,20 @@
 'use client';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useI18n } from '@/lib/i18n';
+
 const divisions = ['ঢাকা', 'চট্টগ্রাম', 'খুলনা', 'রাজশাহী', 'সিলেট', 'বরিশাল', 'রংপুর', 'ময়মনসিংহ'];
 const groups = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
+
 function Results({ items, render, empty }) {
   if (!items) return null;
   if (!items.length) return <p className="note">{empty}</p>;
   return <ul className="results">{items.map((x, i) => (
     <motion.li key={x._id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04 }}>{render(x)}</motion.li>))}</ul>;
 }
+
 export function BloodBankFinder() {
+  const { t } = useI18n();
   const [items, setItems] = useState(null), [busy, setBusy] = useState(false);
   const go = async (e) => {
     e.preventDefault(); setBusy(true);
@@ -20,19 +25,22 @@ export function BloodBankFinder() {
   };
   return (
     <form className="card wide" onSubmit={go} id="blood">
-      <h2>🩸 Blood Bank Finder</h2><p className="note">জেলা, এলাকা ও রক্তের গ্রুপ অনুযায়ী ব্লাড ব্যাংক খুঁজুন।</p>
+      <h2>{t('report.title')}</h2><p className="note">{t('pharmacy.sub')}</p>
       <div className="grid">
-        <label>বিভাগ<select name="division"><option value="">বিভাগ নির্বাচন করুন</option>{divisions.map((d) => <option key={d}>{d}</option>)}</select></label>
-        <label>জেলা<input name="district" placeholder="যেমন: ঢাকা, নারায়ণগঞ্জ" /></label>
-        <label>এলাকা / থানা<input name="area" placeholder="যেমন: ধানমন্ডি, মিরপুর" /></label>
-        <label>রক্তের গ্রুপ<select name="group">{groups.map((g) => <option key={g}>{g}</option>)}</select></label>
+        <label>{t('pharmacy.location')}<select name="division"><option value="">{t('pharmacy.locationPh')}</option>{divisions.map((d) => <option key={d}>{d}</option>)}</select></label>
+        <label>{t('pharmacy.location')}<input name="district" placeholder={t('pharmacy.locationPh')} /></label>
+        <label>{t('pharmacy.location')}<input name="area" placeholder={t('pharmacy.locationPh')} /></label>
+        <label>{t('pharmacy.location')}<select name="group">{groups.map((g) => <option key={g}>{g}</option>)}</select></label>
       </div>
-      <button className="btn" disabled={busy}>{busy ? 'খোঁজা হচ্ছে…' : 'ব্লাড ব্যাংক খুঁজুন'}</button>
-      <Results items={items} empty="কোনো ফলাফল পাওয়া যায়নি। জেলা বা গ্রুপ বদলে দেখুন।"
+      <button className="btn" disabled={busy}>{busy ? t('form.sending') : t('pharmacy.btn')}</button>
+      <Results items={items} empty={t('pharmacy.locationPh')}
         render={(b) => <><strong>{b.name}</strong><span>{b.area}, {b.district}</span><a href={`tel:${b.phone}`}>{b.phone}</a></>} />
-    </form>);
+    </form>
+  );
 }
+
 export function PharmacyLocator() {
+  const { t } = useI18n();
   const [items, setItems] = useState(null);
   const go = async (e) => {
     e.preventDefault();
@@ -42,11 +50,12 @@ export function PharmacyLocator() {
   };
   return (
     <form className="card" onSubmit={go} id="pharmacy">
-      <h2>Pharmacy Locator</h2>
-      <label>ওষুধের নাম / এলাকা<input name="q" placeholder="ওষুধ বা এলাকার নাম" /></label>
-      <p className="note">ফার্মেসি যাচাই, লাইসেন্স এবং স্টক আপডেট নিশ্চিত করে ফলাফল দেখানো হবে।</p>
-      <button className="btn">ফার্মেসি খুঁজুন</button>
-      <Results items={items} empty="কিছু পাওয়া যায়নি।"
+      <h2>{t('pharmacy.title')}</h2>
+      <label>{t('pharmacy.medicine')}<input name="q" placeholder={t('pharmacy.medicinePh')} /></label>
+      <p className="note">{t('pharmacy.sub')}</p>
+      <button className="btn">{t('pharmacy.btn')}</button>
+      <Results items={items} empty={t('pharmacy.locationPh')}
         render={(p) => <><strong>{p.name}{p.licenseVerified ? ' ✓' : ''}</strong><span>{p.area}, {p.district}</span><a href={`tel:${p.phone}`}>{p.phone}</a></>} />
-    </form>);
+    </form>
+  );
 }

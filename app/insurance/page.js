@@ -1,18 +1,19 @@
+'use client';
+import { useI18n } from '@/lib/i18n';
 import PageShell from '@/components/PageShell';
 import FormCard from '@/components/FormCard';
 
-export const metadata = { title: 'ইন্স্যুরেন্স · DH Medical Support' };
-
 export default function InsurancePage() {
+  const { t } = useI18n();
   return (
-    <PageShell title="Insurance Application" subtitle="আবেদন, পলিসির তথ্য এবং ক্লেইম স্ট্যাটাস ব্যবস্থাপনা।">
-      <FormCard id="insurance" wide title="Insurance Application" type="insurance" button="আবেদন জমা দিন"
-        note="বীমা কভারেজ, প্রিমিয়াম, অনুমোদন ও ক্লেইম সংশ্লিষ্ট অনুমোদিত বীমা প্রতিষ্ঠানের শর্ত অনুযায়ী হবে।"
-        fields={[{ name: 'applicant', label: 'আবেদনকারীর নাম', ph: 'পূর্ণ নাম', req: true },
-          { name: 'mobile', label: 'মোবাইল নম্বর', ph: '+8801XXXXXXXXX', req: true },
-          { name: 'nid', label: 'পাসপোর্ট / NID নম্বর', ph: 'পরিচয়পত্র নম্বর', req: true },
-          { name: 'plan', label: 'বীমার ধরন', type: 'select', options: ['স্বাস্থ্য বীমা', 'জীবন বীমা', 'পরিবার বীমা'] },
-          { name: 'extra', label: 'অতিরিক্ত তথ্য', type: 'textarea', ph: 'আবেদনের বিবরণ', full: true }]} />
+    <PageShell title={t('insurance.title')} subtitle={t('insurance.sub')}>
+      <FormCard id="insurance" wide title={t('insurance.formTitle')} type="insurance" button={t('insurance.btn')}
+        note={t('insurance.sub')}
+        fields={[{ name: 'applicant', label: t('insurance.name'), ph: t('insurance.name'), req: true },
+          { name: 'mobile', label: t('insurance.phone'), ph: '+8801XXXXXXXXX', req: true },
+          { name: 'nid', label: t('insurance.policy'), ph: t('insurance.policy'), req: true },
+          { name: 'plan', label: t('insurance.type'), type: 'select', options: [t('insurance.type'), 'Health', 'Life', 'Family'] },
+          { name: 'extra', label: t('caregiver.notes'), type: 'textarea', ph: t('insurance.name'), full: true }]} />
     </PageShell>
   );
 }

@@ -1,19 +1,20 @@
+'use client';
+import { useI18n } from '@/lib/i18n';
 import PageShell from '@/components/PageShell';
 import FormCard from '@/components/FormCard';
 import Scanner from '@/components/Scanner';
 
-export const metadata = { title: 'রিপোর্ট ও প্রেসক্রিপশন · DH Medical Support' };
-
 export default function ReportPage() {
+  const { t } = useI18n();
   return (
-    <PageShell title="রিপোর্ট ও প্রেসক্রিপশন" subtitle="রিপোর্টের ছবি সংরক্ষণ, ডিজিটাল রেকর্ড এবং যাচাইকৃত ওষুধের তালিকা।">
-      <FormCard id="report" wide title="রিপোর্ট ও প্রেসক্রিপশন আপলোড" type="report" button="আপলোড করুন"
-        file="📷 প্রেসক্রিপশন / রিপোর্টের ছবি নির্বাচন করুন"
-        note="সতর্কতা: AI/OCR এর লেখা শনাক্ত করার পর ডাক্তার/ফার্মাসিস্টের যাচাই বাধ্যতামূলক হবে।"
-        fields={[{ name: 'patient', label: 'রোগীর নাম', ph: 'রোগীর পূর্ণ নাম', req: true },
-          { name: 'reportType', label: 'রিপোর্টের ধরন', type: 'select', options: ['প্রেসক্রিপশন', 'ল্যাব রিপোর্ট', 'এক্স-রে / স্ক্যান', 'ডিসচার্জ সামারি'] },
-          { name: 'doctor', label: 'ডাক্তারের নাম (যদি জানা থাকে)', ph: 'ডাক্তারের নাম' },
-          { name: 'notes', label: 'নোট', type: 'textarea', ph: 'প্রয়োজনীয় তথ্য লিখুন' }]} />
+    <PageShell title={t('report.title')} subtitle={t('report.sub')}>
+      <FormCard id="report" wide title={t('report.formTitle')} type="report" button={t('report.btn')}
+        file={t('report.file')}
+        note={t('report.note')}
+        fields={[{ name: 'patient', label: t('report.patient'), ph: t('report.patientPh'), req: true },
+          { name: 'reportType', label: t('report.type'), type: 'select', options: [t('report.type.rx'), t('report.type.lab'), t('report.type.scan'), t('report.type.discharge')] },
+          { name: 'doctor', label: t('report.doctor'), ph: t('report.doctorPh') },
+          { name: 'notes', label: t('report.notes'), type: 'textarea', ph: t('report.notesPh') }]} />
       <Scanner />
     </PageShell>
   );

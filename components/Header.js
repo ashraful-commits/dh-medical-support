@@ -3,35 +3,73 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import AuthModal from './AuthModal';
+import { useCart } from '@/lib/cart';
+import { useI18n } from '@/lib/i18n';
+
 const links = [
-  ['হোম', '/'],
-  ['রিপোর্ট', '/report'],
-  ['ডাক্তার', '/doctor'],
-  ['ইন্স্যুরেন্স', '/insurance'],
-  ['ফার্মেসি', '/pharmacy'],
-  ['ইকুইপমেন্ট', '/equipment'],
-  ['মেডিকেল শপ', '/shop'],
+  ['nav.home', '/'],
+  ['nav.shop', '/shop'],
+  ['nav.report', '/report'],
+  ['nav.doctor', '/doctor'],
+  ['nav.pharmacy', '/pharmacy'],
+  ['nav.contact', '/report'],
 ];
+
 export default function Header() {
-  const [user, setUser] = useState(null), [open, setOpen] = useState(false), [menu, setMenu] = useState(false);
+  const [user, setUser] = useState(null);
+  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
   const pathname = usePathname();
+  const { count } = useCart();
+  const { t, lang, toggle } = useI18n();
+
   useEffect(() => { fetch('/api/auth').then(r => r.json()).then(d => setUser(d.user)).catch(() => {}); }, []);
   useEffect(() => { setMenu(false); }, [pathname]);
-  const logout = async () => { await fetch('/api/auth', { method: 'DELETE' }); setUser(null); };
+
+  const logout = async () => {
+    await fetch('/api/auth', { method: 'DELETE' });
+    setUser(null);
+    if (pathname.startsWith('/admin')) window.location.href = '/';
+  };
+
   return (<>
-    <header className="hdr"><div className="hdr-in">
-      <Link href="/" className="logo" onClick={() => setMenu(false)}>DH <b>MEDICAL</b> SUPPORT</Link>
-      <nav id="main-nav" className={`nav ${menu ? 'open' : ''}`} aria-label="প্রধান মেনু">
-        {links.map(([t, h]) => (
-          <Link key={h} href={h} className={pathname === h ? 'active' : ''} onClick={() => setMenu(false)}>{t}</Link>))}
-      </nav>
-      <div className="hdr-right">
-        {user ? <button className="btn sm" onClick={logout}>{user.name || 'প্রোফাইল'} · লগআউট</button>
-              : <button className="btn sm" onClick={() => { setMenu(false); setOpen(true); }}>লগইন / রেজিস্টার</button>}
-        <button className={`hdr-burger ${menu ? 'open' : ''}`} aria-label="মেনু" aria-expanded={menu} aria-controls="main-nav"
-          onClick={() => setMenu((v) => !v)}><span /><span /><span /></button>
+    <header className="hdr hdr-store">
+      <div className="hdr-in hdr-in-store">
+        <Link href="/" className="logo" onClick={() => setMenu(false)} aria-label="DH Medical Support home">
+          <span className="logo-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/></svg>
+          </span>
+          <span className="logo-text">DH <b>MEDICAL</b></span>
+        </Link>
+
+        <nav id="main-nav" className={`nav ${menu ? 'open' : ''}`} aria-label="Main menu">
+          {links.map(([k, h]) => (
+            <Link key={h} href={h} className={pathname === h ? 'active' : ''} onClick={() => setMenu(false)}><span>{t(k)}</span></Link>
+          ))}
+          {user?.role === 'admin' && <Link href="/admin" className={pathname.startsWith('/admin') ? 'active' : ''} onClick={() => setMenu(false)}><span>{t('nav.admin')}</span></Link>}
+        </nav>
+
+        <div className="hdr-right">
+          <button className="hdr-lang-switch" onClick={toggle} aria-label={lang === 'bn' ? 'Switch to English' : 'Switch to Bangla'} role="switch" aria-checked={lang === 'en'}>
+  <span className="hdr-lang-track">
+    <span className="hdr-lang-thumb" />
+    <span className="hdr-lang-text hdr-lang-text-on">BN</span>
+    <span className="hdr-lang-text hdr-lang-text-off">EN</span>
+  </span>
+</button>
+          <Link href="/checkout" className="hdr-icon-btn" aria-label="Cart">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 8V6a6 6 0 1 1 12 0v2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><path d="M3.5 8h17l-1 13H4.5l-1-13Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/></svg>
+            {count > 0 && <span className="hdr-badge">{count}</span>}
+          </Link>
+          {user
+            ? <button className="btn sm hdr-auth" onClick={logout}>{user.name || t('nav.logout')}</button>
+            : <button className="btn sm hdr-auth" onClick={() => { setMenu(false); setOpen(true); }}>{t('nav.login')}</button>}
+          <button className={`hdr-burger ${menu ? 'open' : ''}`} aria-label="Menu" aria-expanded={menu} aria-controls="main-nav" onClick={() => setMenu((v) => !v)}>
+            <span /><span /><span />
+          </button>
+        </div>
       </div>
-    </div></header>
+    </header>
     {open && <AuthModal onClose={() => setOpen(false)} onDone={(u) => { setUser(u); setOpen(false); }} />}
   </>);
 }

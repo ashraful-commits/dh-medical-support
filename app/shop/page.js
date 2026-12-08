@@ -1,12 +1,12 @@
-import PageShell from '@/components/PageShell';
+import StoreShell from '@/components/StoreShell';
 import Products from '@/components/Products';
 
-export const metadata = { title: 'মেডিকেল শপ · DH Medical Support' };
+export const metadata = { title: 'Medical Equipment Store · DH Medical Support' };
 
 export default function ShopPage() {
   return (
-    <PageShell title="Medical Products" subtitle="ব্লাড প্রেসার মনিটর, থার্মোমিটার, গ্লুকোমিটারসহ প্রয়োজনীয় মেডিকেল পণ্য।">
+    <StoreShell hideHead>
       <Products />
-    </PageShell>
+    </StoreShell>
   );
 }

@@ -1,6 +1,9 @@
 'use client';
 import { useState } from 'react';
+import { useI18n } from '@/lib/i18n';
+
 export default function Scanner() {
+  const { t } = useI18n();
   const [res, setRes] = useState(null), [busy, setBusy] = useState(false), [err, setErr] = useState('');
   const go = async (e) => {
     e.preventDefault(); setBusy(true); setErr(''); setRes(null);
@@ -9,17 +12,18 @@ export default function Scanner() {
   };
   return (
     <form className="card wide" onSubmit={go} id="scanner">
-      <h2>🧠 Smart Prescription Scanner</h2>
-      <p className="note">হাতের লেখা যত জটিল হোক, সিস্টেম লেখা শনাক্ত করার চেষ্টা করবে। অস্পষ্ট তথ্য আলাদা করে দেখাবে।</p>
+      <h2>{t('scan.title')}</h2>
+      <p className="note">{t('scan.sub')}</p>
       <div className="grid">
-        <label className="drop">প্রেসক্রিপশনের ছবি / PDF দিন<input type="file" name="file" accept="image/*,application/pdf" required /></label>
-        <label>রোগীর নাম / Patient ID<input name="patient" placeholder="রোগীর নাম বা আইডি" /></label>
+        <label className="drop">{t('scan.file')}<input type="file" name="file" accept="image/*,application/pdf" required /></label>
+        <label>{t('scan.patient')}<input name="patient" placeholder={t('scan.patientPh')} /></label>
       </div>
-      <p className="warn"><b>নিরাপত্তা:</b> OCR শতভাগ নির্ভুল নয়। AI কোনো ওষুধ, ডোজ বা মেয়াদ অনুমান করে পূরণ করবে না। প্রতিটি তথ্য মূল ছবির সঙ্গে মিলিয়ে অনুমোদিত ডাক্তার/ফার্মাসিস্ট যাচাই করবেন।</p>
-      <button className="btn" disabled={busy}>{busy ? 'স্ক্যান হচ্ছে…' : 'স্ক্যান চালান'}</button>
+      <p className="warn"><b>{t('scan.warnTitle')}</b> {t('scan.warn')}</p>
+      <button className="btn" disabled={busy}>{busy ? t('scan.busy') : t('scan.btn')}</button>
       {err && <p className="err">{err}</p>}
-      {res && <ul className="results"><li><strong>আপলোড সম্পন্ন — যাচাইয়ের অপেক্ষায়</strong>
+      {res && <ul className="results"><li><strong>{t('scan.done')}</strong>
         <span>{res.ocr.medicines.length ? res.ocr.medicines.join(', ') : res.ocr.note}</span>
-        <a href={res.fileUrl} target="_blank" rel="noreferrer">মূল ছবি দেখুন</a></li></ul>}
-    </form>);
+        <a href={res.fileUrl} target="_blank" rel="noreferrer">{t('scan.view')}</a></li></ul>}
+    </form>
+  );
 }

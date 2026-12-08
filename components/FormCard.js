@@ -1,7 +1,10 @@
 'use client';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useI18n } from '@/lib/i18n';
+
 export default function FormCard({ id, title, type, fields, button, note, file, wide }) {
+  const { t } = useI18n();
   const [state, setState] = useState({ s: 'idle', m: '' });
   const submit = async (e) => {
     e.preventDefault(); setState({ s: 'busy', m: '' });
@@ -9,8 +12,8 @@ export default function FormCard({ id, title, type, fields, button, note, file, 
     try {
       const r = await fetch('/api/submit', { method: 'POST', body: fd }); const d = await r.json();
       if (!r.ok) throw new Error(d.error);
-      form.reset(); setState({ s: 'ok', m: 'জমা হয়েছে। আমরা শীঘ্রই যোগাযোগ করব।' });
-    } catch (er) { setState({ s: 'err', m: er.message || 'আবার চেষ্টা করুন' }); }
+      form.reset(); setState({ s: 'ok', m: t('form.success') });
+    } catch (er) { setState({ s: 'err', m: er.message || t('form.error') }); }
   };
   return (
     <form id={id} className={`card ${wide ? 'wide' : ''}`} onSubmit={submit}>
@@ -25,8 +28,9 @@ export default function FormCard({ id, title, type, fields, button, note, file, 
         {file && <label className="full drop">{file}<input type="file" name="file" accept="image/*,application/pdf" /></label>}
       </div>
       {note && <p className="note">{note}</p>}
-      <button className="btn" disabled={state.s === 'busy'}>{state.s === 'busy' ? 'পাঠানো হচ্ছে…' : button}</button>
+      <button className="btn" disabled={state.s === 'busy'}>{state.s === 'busy' ? t('form.sending') : button}</button>
       <AnimatePresence>{state.m && <motion.p key={state.m} className={state.s === 'ok' ? 'ok' : 'err'} role="status"
         initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0 }}>{state.m}</motion.p>}</AnimatePresence>
-    </form>);
+    </form>
+  );
 }

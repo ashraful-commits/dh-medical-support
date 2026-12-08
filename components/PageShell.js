@@ -1,5 +1,9 @@
+'use client';
+import { useI18n } from '@/lib/i18n';
 import Header from './Header';
+
 export default function PageShell({ title, subtitle, children }) {
+  const { t } = useI18n();
   return (<>
     <Header />
     <main className="wrap page">
@@ -9,6 +13,6 @@ export default function PageShell({ title, subtitle, children }) {
       </header>
       {children}
     </main>
-    <footer className="foot">© DH MEDICAL SUPPORT · Digital Healthcare &amp; Family Care Platform</footer>
+    <footer className="foot">{t('footer.main')}</footer>
   </>);
 }

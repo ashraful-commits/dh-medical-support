@@ -33,18 +33,18 @@ export default function View360({ images = [], alt = '' }) {
     <div className="viewer">
       <div className="viewer-stage" onPointerDown={onDown} onPointerMove={onMove}
         onPointerUp={end} onPointerLeave={end} onPointerCancel={end}
-        role="img" aria-label={alt || 'পণ্যের ৩৬০ ডিগ্রি ভিউ'}>
-        {count ? <img src={frames[i]} alt={alt} draggable="false" /> : <p className="viewer-empty">কোনো ছবি নেই</p>}
-        {canSpin && <span className="viewer-badge">৩৬০°</span>}
+        role="img" aria-label={alt || 'Product 360 view'}>
+        {count ? <img src={frames[i]} alt={alt} draggable="false" /> : <p className="viewer-empty">No image available</p>}
+        {canSpin && <span className="viewer-badge">360°</span>}
       </div>
       {canSpin && (<>
         <div className="viewer-ctrl">
-          <button type="button" className="btn sm" onClick={() => step(-1)} aria-label="আগের ফ্রেম">‹</button>
+          <button type="button" className="btn sm ghost-dark" onClick={() => step(-1)} aria-label="Previous frame">‹</button>
           <input type="range" className="viewer-range" min="0" max={count - 1} value={i}
-            onChange={(e) => setI(Number(e.target.value))} aria-label="ঘোরান" />
-          <button type="button" className="btn sm" onClick={() => step(1)} aria-label="পরের ফ্রেম">›</button>
+            onChange={(e) => setI(Number(e.target.value))} aria-label="Rotate view" />
+          <button type="button" className="btn sm ghost-dark" onClick={() => step(1)} aria-label="Next frame">›</button>
         </div>
-        <p className="note center">ছবি টেনে (drag) ঘুরিয়ে সব দিক থেকে দেখুন</p>
+        <p className="note center">Drag to rotate and view from every angle</p>
       </>)}
     </div>
   );
