@@ -943,14 +943,14 @@ label.check input{width:18px;height:18px;min-height:18px;padding:0;box-shadow:no
 .feat h3{font-size:1.05rem;color:#1a2a3a;font-weight:700;margin:0}
 .feat p{font-size:.88rem;color:#5f6f7e;line-height:1.65;margin:0}
 
-.trust-section{padding:48px 0;background:#1a2d3a}
+.trust-section{padding:48px 0;background:linear-gradient(135deg,#1f5a3a 0%,#2E8B57 100%)}
 .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1180px;margin:0 auto;padding:0 16px;text-align:center}
 .trust-item{display:grid;gap:6px}
 .trust-value{font-size:clamp(2rem,4vw,3rem);font-weight:800;color:#fff;line-height:1;letter-spacing:-.02em}
 .trust-label{font-size:.85rem;color:#94a3b8;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
 
 .cta-section{padding:64px 0}
-.cta-card{max-width:720px;margin:0 auto;padding:48px;background:linear-gradient(135deg,#1a2d3a 0%,#234055 100%);border-radius:24px;text-align:center;border:1px solid #2d4a5e}
+.cta-card{max-width:720px;margin:0 auto;padding:48px;background:linear-gradient(135deg,#1f5a3a 0%,#2E8B57 100%);border-radius:24px;text-align:center;border:1px solid #2d4a5e}
 .cta-card .sec{color:#fff;margin-bottom:12px}
 .cta-card p{color:#d1dce5;font-size:1.05rem;line-height:1.7;margin-bottom:24px;max-width:520px;margin-left:auto;margin-right:auto}
 .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
