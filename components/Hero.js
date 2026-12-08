@@ -19,6 +19,9 @@ export default function Hero() {
   }, []);
   return (
     <section id="home" className="hero" ref={root}>
+      <div className="hero-photo" aria-hidden="true">
+        <img src="/hero%20img.png" alt="" />
+      </div>
       <div className="hero-in">
         <p className="tag">{t('hero.tag')}</p>
         <h1 className="h1"><div className="mask"><span>{t('hero.title1')}</span></div><div className="mask"><span>{t('hero.title2')}</span></div></h1>
