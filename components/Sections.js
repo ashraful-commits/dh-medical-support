@@ -1,9 +1,11 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useI18n } from '@/lib/i18n';
+
+const fmt = (n) => `৳ ${Number(n || 0).toLocaleString('en-BD')}`;
 
 const services = [
   ['📄', 'svc.report.t', 'svc.report.d', '/report', 'svc.report.cta'],
@@ -33,7 +35,18 @@ const trustItems = [
 
 export default function Sections() {
   const { t } = useI18n();
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
   const root = useRef(null);
+
+  useEffect(() => {
+    fetch('/api/products?type=own&featured=1')
+      .then((r) => r.json())
+      .then((d) => setProducts((d.items || []).slice(0, 4)))
+      .catch(() => setProducts([]))
+      .finally(() => setLoading(false));
+  }, []);
+
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     gsap.registerPlugin(ScrollTrigger);
@@ -44,16 +57,18 @@ export default function Sections() {
         scrollTrigger: { trigger: '.features', start: 'top 85%', once: true } });
       gsap.from('.trust-item', { opacity: 0, y: 16, stagger: 0.08, duration: 0.5, ease: 'power3.out',
         scrollTrigger: { trigger: '.trust-grid', start: 'top 85%', once: true } });
+      gsap.from('.prod-card', { opacity: 0, y: 24, stagger: 0.08, duration: 0.6, ease: 'power3.out',
+        scrollTrigger: { trigger: '.prod-grid', start: 'top 85%', once: true } });
     }, root);
     return () => ctx.revert();
   }, []);
+
   return (
     <div className="wrap" ref={root}>
       <section className="svcs-section" aria-labelledby="services-heading">
         <h2 id="services-heading" className="sec">{t('home.services')}</h2>
         <div className="svcs">{services.map(([i, titleKey, descKey, h, ctaKey]) => (
           <Link key={h} className="svc" href={h}><span className="ico" aria-hidden>{i}</span><h3>{t(titleKey)}</h3><p>{t(descKey)}</p><span className="btn sm">{t(ctaKey)}</span></Link>))}</div>
-        <p className="warn big"><b>{t('home.safetyTitle')}</b> {t('home.safety')}</p>
       </section>
 
       <section className="features-section" aria-labelledby="features-heading">
@@ -81,6 +96,43 @@ export default function Sections() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="prod-section" aria-labelledby="prod-heading">
+        <div className="prod-head">
+          <h2 id="prod-heading" className="sec">{t('home.prod.title')}</h2>
+          <p className="prod-sub">{t('home.prod.sub')}</p>
+          <Link className="prod-see-all" href="/shop">{t('home.prod.seeAll')}</Link>
+        </div>
+        {loading ? (
+          <div className="prod-grid">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="prod-card prod-skeleton" />
+            ))}
+          </div>
+        ) : products.length === 0 ? (
+          <div className="card empty-state" style={{ textAlign: 'center', padding: 40 }}>
+            <p className="note">{t('home.prod.noProducts')}</p>
+          </div>
+        ) : (
+          <div className="prod-grid">
+            {products.map((p) => (
+              <Link key={p._id} href={`/shop/${p._id}`} className="prod-card">
+                <div className="prod-media">
+                  {p.cover ? <img src={p.cover} alt={p.name} loading="lazy" /> : <div className="prod-placeholder" aria-hidden="true" />}
+                  {p.compareAtPrice > p.price && <span className="prod-badge sale">{t('shop.sale')}</span>}
+                </div>
+                <div className="prod-body">
+                  <h3 className="prod-name">{p.name}</h3>
+                  <div className="prod-price-row">
+                    <span className="prod-price">{fmt(p.price)}</span>
+                    {p.compareAtPrice > p.price && <span className="prod-old-price">{fmt(p.compareAtPrice)}</span>}
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="cta-section" aria-labelledby="cta-heading">
