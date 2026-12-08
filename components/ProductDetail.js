@@ -19,14 +19,17 @@ export default function ProductDetail({ id }) {
   const [qty, setQty] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
   const [toast, setToast] = useState(null);
-  const [size, setSize] = useState('M');
-  const [flavour, setFlavour] = useState('strawberry');
   const { add } = useCart();
   const router = useRouter();
 
   useEffect(() => {
-    fetch(`/api/products/${id}`).then((r) => r.json()).then((d) => setItem(d.item || null))
-      .catch(() => setItem(null)).finally(() => setLoading(false));
+    setLoading(true);
+    setItem(null);
+    fetch(`/api/products/${encodeURIComponent(id)}`)
+      .then((r) => r.ok ? r.json() : Promise.reject(new Error('Product unavailable')))
+      .then((d) => setItem(d.item || null))
+      .catch(() => setItem(null))
+      .finally(() => setLoading(false));
   }, [id]);
 
   if (loading) return <div className="pd-loading"><div className="pd-skeleton" /><div className="pd-skeleton" /></div>;
@@ -35,15 +38,6 @@ export default function ProductDetail({ id }) {
   const out = typeof item.stock === 'number' && item.stock <= 0;
   const images = item.images?.length ? item.images : (item.cover ? [item.cover] : []);
   const addToCart = () => { add(item, qty); setToast({ kind: 'success', message: `${item.name} added to cart.` }); };
-  const buyNow = () => { add(item, qty); router.push('/checkout'); };
-
-  const flavours = [
-    { id: 'strawberry', label: 'Strawberry', color: '#ff6b6b' },
-    { id: 'orange', label: 'Orange', color: '#ff9f43' },
-    { id: 'lemon', label: 'Lemon', color: '#ffeb3b' },
-  ];
-
-  const sizes = ['S', 'M', 'L', 'XL'];
 
   return (
     <div className="pd-page">
@@ -101,7 +95,7 @@ export default function ProductDetail({ id }) {
               {Array.from({ length: 5 }).map((_, i) => <span key={i}>{STARS}</span>)}
             </div>
             <span className="pd-review-count">(128 reviews)</span>
-            <span className="pd-size">Size: {item.stock > 0 ? `${item.stock} in stock` : 'Limited'}</span>
+            <span className="pd-size">{item.stock > 0 ? `${item.stock} in stock` : 'Out of stock'}</span>
           </div>
 
           <div className="pd-price-row">
@@ -113,40 +107,11 @@ export default function ProductDetail({ id }) {
 
           <p className="pd-description">
             {item.description || 'Premium quality medical equipment designed for reliability and comfort.'}
-            <span className="pd-read-more">Read more...</span>
           </p>
 
           <div className="pd-divider" />
 
-          <div className="pd-flavour-section">
-            <label className="pd-flavour-label">Flavour</label>
-            <div className="pd-flavour-options" role="radiogroup" aria-label="Select flavour">
-              {flavours.map((f) => (
-                <button
-                  key={f.id}
-                  className={`pd-flavour-swatch ${flavour === f.id ? 'active' : ''}`}
-                  onClick={() => setFlavour(f.id)}
-                  role="radio"
-                  aria-checked={flavour === f.id}
-                  aria-label={f.label}
-                  style={{ backgroundColor: f.color }}
-                >
-                  {flavour === f.id && <span className="pd-swatch-check">✓</span>}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="pd-divider" />
-
           <div className="pd-actions">
-            <div className="pd-select-group">
-              <label htmlFor="pd-size" className="pd-select-label">Size</label>
-              <select id="pd-size" className="pd-select" value={size} onChange={(e) => setSize(e.target.value)}>
-                {sizes.map((s) => <option key={s} value={s}>{s}</option>)}
-              </select>
-            </div>
-
             <div className="pd-qty-group">
               <label htmlFor="pd-qty" className="pd-qty-label">Quantity</label>
               <div className="pd-qty-input" role="spinbutton" aria-valuemin={1} aria-valuemax={item.stock > 0 ? item.stock : 99} aria-valuenow={qty} aria-label="Quantity">

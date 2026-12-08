@@ -6,7 +6,7 @@ import ProductDetail from '@/components/ProductDetail';
 export default function ProductPage({ params }) {
   const { t } = useI18n();
   return (
-    <StoreShell eyebrow={t('pd.breadcrumbShop')} title={t('pd.notFound')} subtitle={t('pd.notFoundNote')}>
+    <StoreShell hideHead>
       <ProductDetail id={params.id} />
     </StoreShell>
   );
