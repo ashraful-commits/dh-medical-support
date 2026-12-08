@@ -1926,6 +1926,10 @@ label.check input{width:18px;height:18px;min-height:18px;padding:0;box-shadow:no
   .hdr-store .logo-mark{width:38px;height:38px}
 }
 
+@media(min-width:861px){
+  .hero-photo{right:12%}
+}
+
 .shop-card-pro .shop-media{overflow:hidden;padding:0}
 .shop-card-pro .shop-media img{
   object-position:center top;
