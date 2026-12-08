@@ -24,9 +24,9 @@ export function BloodBankFinder() {
     setItems(d.items || []); setBusy(false);
   };
   return (
-    <form className="card wide" onSubmit={go} id="blood">
-      <h2>{t('report.title')}</h2><p className="note">{t('pharmacy.sub')}</p>
-      <div className="grid">
+    <form className="card wide finder-card blood-finder-card" onSubmit={go} id="blood">
+      <h2 className="form-card-title">{t('report.title')}</h2><p className="note">{t('pharmacy.sub')}</p>
+      <div className="grid form-grid">
         <label>{t('pharmacy.location')}<select name="division"><option value="">{t('pharmacy.locationPh')}</option>{divisions.map((d) => <option key={d}>{d}</option>)}</select></label>
         <label>{t('pharmacy.location')}<input name="district" placeholder={t('pharmacy.locationPh')} /></label>
         <label>{t('pharmacy.location')}<input name="area" placeholder={t('pharmacy.locationPh')} /></label>
@@ -49,8 +49,8 @@ export function PharmacyLocator() {
     setItems(d.items || []);
   };
   return (
-    <form className="card" onSubmit={go} id="pharmacy">
-      <h2>{t('pharmacy.title')}</h2>
+    <form className="card finder-card pharmacy-finder-card" onSubmit={go} id="pharmacy">
+      <h2 className="form-card-title">{t('pharmacy.title')}</h2>
       <label>{t('pharmacy.medicine')}<input name="q" placeholder={t('pharmacy.medicinePh')} /></label>
       <p className="note">{t('pharmacy.sub')}</p>
       <button className="btn">{t('pharmacy.btn')}</button>

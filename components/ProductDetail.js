@@ -43,12 +43,14 @@ export default function ProductDetail({ id }) {
     <div className="pd-page">
       <Toast kind={toast?.kind} message={toast?.message} onClose={() => setToast(null)} />
 
-      <nav className="pd-breadcrumb" aria-label="Breadcrumb">
-        <Link href="/shop">Shop</Link>
-        <span aria-hidden="true">/</span>
-        <Link href={`/shop?cat=${item.category}`}>{item.category || 'Equipment'}</Link>
-        <span aria-hidden="true">/</span>
-        <span className="pd-breadcrumb-current">{item.name}</span>
+      <nav className="breadcrumb-band pd-breadcrumb-band" aria-label="Breadcrumb">
+        <div className="breadcrumb-inner pd-breadcrumb">
+          <Link className="breadcrumb-home" href="/shop">Shop</Link>
+          <span className="breadcrumb-separator" aria-hidden="true" />
+          <Link className="breadcrumb-link" href={`/shop?cat=${item.category}`}>{item.category || 'Equipment'}</Link>
+          <span className="breadcrumb-separator" aria-hidden="true" />
+          <span className="breadcrumb-current pd-breadcrumb-current" aria-current="page">{item.name}</span>
+        </div>
       </nav>
 
       <div className="pd-grid">

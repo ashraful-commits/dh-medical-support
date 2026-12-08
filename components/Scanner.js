@@ -11,10 +11,10 @@ export default function Scanner() {
     setBusy(false); r.ok ? setRes(d) : setErr(d.error);
   };
   return (
-    <form className="card wide" onSubmit={go} id="scanner">
-      <h2>{t('scan.title')}</h2>
+    <form className="card wide scanner-card" onSubmit={go} id="scanner">
+      <h2 className="form-card-title">{t('scan.title')}</h2>
       <p className="note">{t('scan.sub')}</p>
-      <div className="grid">
+      <div className="grid form-grid">
         <label className="drop">{t('scan.file')}<input type="file" name="file" accept="image/*,application/pdf" required /></label>
         <label>{t('scan.patient')}<input name="patient" placeholder={t('scan.patientPh')} /></label>
       </div>

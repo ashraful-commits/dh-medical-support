@@ -166,13 +166,15 @@ export default function Products() {
                   <div className="shop-body-main">
                     <div className="shop-copy">
                       <Link href={`/shop/${p._id}`} className="shop-name">{p.name}</Link>
-                      <div className="price-row">
-                        <span className="price">{fmt(p.price)}</span>
-                        {p.compareAtPrice > p.price && <span className="price-old">{fmt(p.compareAtPrice)}</span>}
-                      </div>
-                      <div className="shop-rating" aria-label="Rated 5 out of 5">
-                        {[0, 1, 2, 3, 4].map((i) => <Star key={i} />)}
-                        <span className="shop-rating-score">(5.0)</span>
+                      <div className="shop-price-rating">
+                        <div className="price-row">
+                          <span className="price">{fmt(p.price)}</span>
+                          {p.compareAtPrice > p.price && <span className="price-old">{fmt(p.compareAtPrice)}</span>}
+                        </div>
+                        <div className="shop-rating" aria-label="Rated 5 out of 5">
+                          {[0, 1, 2, 3, 4].map((i) => <Star key={i} />)}
+                          <span className="shop-rating-score">(5.0)</span>
+                        </div>
                       </div>
                     </div>
                     <div className="shop-card-actions">

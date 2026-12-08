@@ -12,7 +12,7 @@ const links = [
   ['nav.report', '/report'],
   ['nav.doctor', '/doctor'],
   ['nav.pharmacy', '/pharmacy'],
-  ['nav.contact', '/report'],
+  ['nav.contact', '/contact'],
 ];
 
 export default function Header() {
@@ -39,7 +39,10 @@ export default function Header() {
           <span className="logo-mark" aria-hidden="true">
             <img src="/logo1.jpg" alt="" />
           </span>
-          <span className="logo-text">DH <b>MEDICAL</b></span>
+          <span className="logo-text">
+            <span className="logo-primary">DH <b>MEDICAL</b></span>
+            <span className="logo-support">SUPPORT</span>
+          </span>
         </Link>
 
         <nav id="main-nav" className={`nav ${menu ? 'open' : ''}`} aria-label="Main menu">

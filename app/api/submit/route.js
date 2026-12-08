@@ -4,7 +4,7 @@ import { Submission } from '@/lib/models';
 import { uploadFile } from '@/lib/cloudinary';
 import { getUser } from '@/lib/auth';
 
-const TYPES = ['report', 'appointment', 'family', 'insurance', 'caregiver'];
+const TYPES = ['report', 'appointment', 'family', 'insurance', 'caregiver', 'contact'];
 const MAX = 10 * 1024 * 1024;
 
 export async function POST(req) {
