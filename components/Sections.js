@@ -8,22 +8,22 @@ import { useI18n } from '@/lib/i18n';
 const fmt = (n) => `৳ ${Number(n || 0).toLocaleString('en-BD')}`;
 
 const services = [
-  ['📄', 'svc.report.t', 'svc.report.d', '/report', 'svc.report.cta'],
-  ['🧑‍⚕️', 'svc.doctor.t', 'svc.doctor.d', '/doctor', 'svc.doctor.cta'],
-  ['🌍', 'svc.family.t', 'svc.family.d', '/family', 'svc.family.cta'],
-  ['🛡️', 'svc.insurance.t', 'svc.insurance.d', '/insurance', 'svc.insurance.cta'],
-  ['🩺', 'svc.caregiver.t', 'svc.caregiver.d', '/caregiver', 'svc.caregiver.cta'],
-  ['💊', 'svc.pharmacy.t', 'svc.pharmacy.d', '/pharmacy', 'svc.pharmacy.cta'],
-  ['🏪', 'svc.shop.t', 'svc.shop.d', '/shop', 'svc.shop.cta'],
+  { icon: '📄', image: '/Reports%20%26%20Prescriptions.jpg', titleKey: 'svc.report.t', descKey: 'svc.report.d', href: '/report' },
+  { icon: '🧑‍⚕️', image: '/Doctor%20%26%20Video%20Call.jpg', titleKey: 'svc.doctor.t', descKey: 'svc.doctor.d', href: '/doctor' },
+  { icon: '🌍', image: '/Family%20Abroad!.jpg', titleKey: 'svc.family.t', descKey: 'svc.family.d', href: '/family' },
+  { icon: '🛡️', image: '/Insurance.jpg', titleKey: 'svc.insurance.t', descKey: 'svc.insurance.d', href: '/insurance' },
+  { icon: '🩺', image: '/Patient%20Care.jpg', titleKey: 'svc.caregiver.t', descKey: 'svc.caregiver.d', href: '/caregiver' },
+  { icon: '💊', image: '/6.%20Pharmacy%20Locator.jpg', titleKey: 'svc.pharmacy.t', descKey: 'svc.pharmacy.d', href: '/pharmacy' },
+  { icon: '🏪', image: '/Medical%20Shop.jpg', titleKey: 'svc.shop.t', descKey: 'svc.shop.d', href: '/shop' },
 ];
 
 const features = [
-  { icon: '🔒', titleKey: 'home.feat.secure.title', descKey: 'home.feat.secure.desc' },
-  { icon: '👨‍👩‍👧‍👦', titleKey: 'home.feat.family.title', descKey: 'home.feat.family.desc' },
-  { icon: '📱', titleKey: 'home.feat.mobile.title', descKey: 'home.feat.mobile.desc' },
-  { icon: '⚡', titleKey: 'home.feat.fast.title', descKey: 'home.feat.fast.desc' },
-  { icon: '🌐', titleKey: 'home.feat.access.title', descKey: 'home.feat.access.desc' },
-  { icon: '🤝', titleKey: 'home.feat.support.title', descKey: 'home.feat.support.desc' },
+  { image: '/Bank-Grade%20Security.jpg', titleKey: 'home.feat.secure.title', descKey: 'home.feat.secure.desc' },
+  { image: '/Family-First%20Design.jpg', titleKey: 'home.feat.family.title', descKey: 'home.feat.family.desc' },
+  { image: '/Mobile%20Optimized.jpg', titleKey: 'home.feat.mobile.title', descKey: 'home.feat.mobile.desc' },
+  { image: '/Instant%20Access.jpg', titleKey: 'home.feat.fast.title', descKey: 'home.feat.fast.desc' },
+  { image: '/Nationwide%20Coverage.jpg', titleKey: 'home.feat.access.title', descKey: 'home.feat.access.desc' },
+  { image: '/Dedicated%20Support.jpg', titleKey: 'home.feat.support.title', descKey: 'home.feat.support.desc' },
 ];
 
 const trustItems = [
@@ -67,8 +67,11 @@ export default function Sections() {
     <div className="wrap" ref={root}>
       <section className="svcs-section" aria-labelledby="services-heading">
         <h2 id="services-heading" className="sec">{t('home.services')}</h2>
-        <div className="svcs">{services.map(([i, titleKey, descKey, h, ctaKey]) => (
-          <Link key={h} className="svc" href={h}><span className="ico" aria-hidden>{i}</span><h3>{t(titleKey)}</h3><p>{t(descKey)}</p><span className="btn sm">{t(ctaKey)}</span></Link>))}</div>
+        <div className="svcs">{services.map(({ icon, image, titleKey, descKey, href }) => (
+          <Link key={href} className="svc" href={href}>
+            {image ? <img className="svc-image" src={image} alt="" loading="lazy" /> : <span className="ico" aria-hidden>{icon}</span>}
+            <h3>{t(titleKey)}</h3><p>{t(descKey)}</p>
+          </Link>))}</div>
       </section>
 
       <section className="features-section" aria-labelledby="features-heading">
@@ -77,9 +80,9 @@ export default function Sections() {
           <p className="features-sub">{t('home.features.sub')}</p>
         </div>
         <div className="features">
-          {features.map((f, idx) => (
-            <div key={idx} className="feat">
-              <span className="feat-icon" aria-hidden>{f.icon}</span>
+          {features.map((f) => (
+            <div key={f.titleKey} className="feat">
+              <img className="feat-image" src={f.image} alt="" loading="lazy" />
               <h3>{t(f.titleKey)}</h3>
               <p>{t(f.descKey)}</p>
             </div>

@@ -37,26 +37,24 @@ export default function Header() {
       <div className="hdr-in hdr-in-store">
         <Link href="/" className="logo" onClick={() => setMenu(false)} aria-label="DH Medical Support home">
           <span className="logo-mark" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/></svg>
+            <img src="/logo1.jpg" alt="" />
           </span>
           <span className="logo-text">DH <b>MEDICAL</b></span>
         </Link>
 
         <nav id="main-nav" className={`nav ${menu ? 'open' : ''}`} aria-label="Main menu">
           {links.map(([k, h]) => (
-            <Link key={h} href={h} className={pathname === h ? 'active' : ''} onClick={() => setMenu(false)}><span>{t(k)}</span></Link>
+            <Link key={k} href={h} className={pathname === h ? 'active' : ''} onClick={() => setMenu(false)}><span>{t(k)}</span></Link>
           ))}
           {user?.role === 'admin' && <Link href="/admin" className={pathname.startsWith('/admin') ? 'active' : ''} onClick={() => setMenu(false)}><span>{t('nav.admin')}</span></Link>}
         </nav>
 
         <div className="hdr-right">
           <button className="hdr-lang-switch" onClick={toggle} aria-label={lang === 'bn' ? 'Switch to English' : 'Switch to Bangla'} role="switch" aria-checked={lang === 'en'}>
-  <span className="hdr-lang-track">
-    <span className="hdr-lang-thumb" />
-    <span className="hdr-lang-text hdr-lang-text-on">BN</span>
-    <span className="hdr-lang-text hdr-lang-text-off">EN</span>
-  </span>
-</button>
+            <span className="hdr-lang-track">
+              <span className="hdr-lang-thumb" />
+            </span>
+          </button>
           <Link href="/checkout" className="hdr-icon-btn" aria-label="Cart">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 8V6a6 6 0 1 1 12 0v2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><path d="M3.5 8h17l-1 13H4.5l-1-13Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/></svg>
             {count > 0 && <span className="hdr-badge">{count}</span>}
