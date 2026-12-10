@@ -33,15 +33,19 @@ export default function Hero() {
       </div>
       <div className="stats">
         <motion.div key="1" className="stat" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0 }}>
+          <img className="stat-icon-image" src="/247%20digital%20acces.jpg" alt="" loading="lazy" />
           <strong>{t('stats.1a')}</strong><span>{t('stats.1b')}</span>
         </motion.div>
         <motion.div key="2" className="stat" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.08 }}>
+          <img className="stat-icon-image" src="/reports%20%26%20prescriptions2.jpg" alt="" loading="lazy" />
           <strong>{t('stats.2a')}</strong><span>{t('stats.2b')}</span>
         </motion.div>
         <motion.div key="3" className="stat" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.16 }}>
+          <img className="stat-icon-image" src="/video%20doctor%20consultation.jpg" alt="" loading="lazy" />
           <strong>{t('stats.3a')}</strong><span>{t('stats.3b')}</span>
         </motion.div>
         <motion.div key="4" className="stat" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.24 }}>
+          <img className="stat-icon-image" src="/family.jpg" alt="" loading="lazy" />
           <strong>{t('stats.4a')}</strong><span>{t('stats.4b')}</span>
         </motion.div>
       </div>

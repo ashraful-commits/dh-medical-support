@@ -14,6 +14,7 @@ const services = [
   { icon: '🛡️', image: '/Insurance.jpg', titleKey: 'svc.insurance.t', descKey: 'svc.insurance.d', href: '/insurance' },
   { icon: '🩺', image: '/Patient%20Care.jpg', titleKey: 'svc.caregiver.t', descKey: 'svc.caregiver.d', href: '/caregiver' },
   { icon: '💊', image: '/6.%20Pharmacy%20Locator.jpg', titleKey: 'svc.pharmacy.t', descKey: 'svc.pharmacy.d', href: '/pharmacy' },
+  { icon: '🩸', image: '/bloodbank.jpg', titleKey: 'svc.blood.t', descKey: 'svc.blood.d', href: '/blood-bank' },
   { icon: '🏪', image: '/Medical%20Shop.jpg', titleKey: 'svc.shop.t', descKey: 'svc.shop.d', href: '/shop' },
 ];
 
@@ -72,6 +73,30 @@ export default function Sections() {
             {image ? <img className="svc-image" src={image} alt="" loading="lazy" /> : <span className="ico" aria-hidden>{icon}</span>}
             <h3>{t(titleKey)}</h3><p>{t(descKey)}</p>
           </Link>))}</div>
+      </section>
+
+      <section className="home-pharmacy-section" aria-labelledby="home-pharmacy-heading">
+        <div className="home-pharmacy-heading">
+          <div>
+            <p className="home-pharmacy-kicker">{t('home.pharmacy.kicker')}</p>
+            <h2 id="home-pharmacy-heading" className="sec">{t('home.pharmacy.title')}</h2>
+            <p className="home-pharmacy-sub">{t('home.pharmacy.sub')}</p>
+          </div>
+        </div>
+        <div className="home-pharmacy-options">
+          <article className="home-pharmacy-option">
+            <span className="home-pharmacy-icon" aria-hidden="true"><img src="/6.%20Pharmacy%20Locator.jpg" alt="" loading="lazy" /></span>
+            <h3>{t('home.pharmacy.nearbyTitle')}</h3>
+            <p>{t('home.pharmacy.nearbySub')}</p>
+            <Link className="btn ghost-dark sm" href="/pharmacy#pharmacy">{t('home.pharmacy.nearbyCta')}</Link>
+          </article>
+          <article className="home-pharmacy-option">
+            <span className="home-pharmacy-icon" aria-hidden="true"><img src="/Medical%20Shop.jpg" alt="" loading="lazy" /></span>
+            <h3>{t('home.pharmacy.orderTitle')}</h3>
+            <p>{t('home.pharmacy.orderSub')}</p>
+            <Link className="btn sm" href="/pharmacy#order-medicine">{t('home.pharmacy.orderCta')}</Link>
+          </article>
+        </div>
       </section>
 
       <section className="features-section" aria-labelledby="features-heading">
