@@ -3,13 +3,13 @@ import { useEffect, useMemo, useState } from 'react';
 import Toast from '@/components/ui/Toast';
 
 const fmtDate = (d) => d ? new Date(d).toLocaleString('en-BD') : '-';
-const statuses = ['pending', 'reviewed', 'contacted', 'completed', 'rejected'];
+const statuses = ['pending', 'needs_review', 'reviewed', 'contacted', 'completed', 'rejected'];
 const Icon = ({ d }) => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={d} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 
-const typeLabels = { report: 'Report', appointment: 'Appointment', family: 'Family Access', insurance: 'Insurance', caregiver: 'Caregiver', scan: 'Scan' };
+const typeLabels = { report: 'Report', scan: 'Prescription Scan', 'pharmacy-order': 'Pharmacy Order', appointment: 'Appointment', family: 'Family Access', insurance: 'Insurance', caregiver: 'Caregiver', contact: 'Contact' };
 
 function preview(data = {}) {
-  return data.name || data.patientName || data.phone || data.email || data.policy || data.city || Object.values(data).find(v => typeof v === 'string' && v) || '-';
+  return data.name || data.patientName || data.patient || data.pharmacyName || data.medicine || data.phone || data.email || data.policy || data.city || Object.values(data).find(v => typeof v === 'string' && v) || '-';
 }
 
 export default function AdminSubmissions() {
@@ -74,8 +74,15 @@ export default function AdminSubmissions() {
       <Toast kind={toast?.kind} message={toast?.message} onClose={() => setToast(null)} />
       {err && <div className="card"><p className="err" role="alert">{err}</p></div>}
 
-      <div className="stats-grid" style={{gridTemplateColumns:'repeat(5,minmax(0,1fr))'}}>
-        {[['All Submissions', counts.all || 0], ['Appointments', counts.appointment || 0], ['Reports', counts.report || 0], ['Insurance', counts.insurance || 0], ['Caregiver/Family', (counts.caregiver||0)+(counts.family||0)+(counts.scan||0)]].map(([label, value]) => (
+      <div className="stats-grid" style={{gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))'}}>
+        {[
+          ['All Submissions', counts.all || 0],
+          ['Appointments', counts.appointment || 0],
+          ['Reports & Scans', (counts.report || 0) + (counts.scan || 0)],
+          ['Pharmacy Orders', counts['pharmacy-order'] || 0],
+          ['Insurance', counts.insurance || 0],
+          ['Caregiver/Family', (counts.caregiver || 0) + (counts.family || 0)],
+        ].map(([label, value]) => (
           <div key={label} className="stat-card card"><span className="stat-label">{label}</span><strong className="stat-value">{value}</strong></div>
         ))}
       </div>

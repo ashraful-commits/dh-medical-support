@@ -16,6 +16,9 @@ export async function POST(req) {
     for (const [k, v] of fd.entries()) if (typeof v === 'string' && k !== 'type') data[k] = v.slice(0, 2000);
     let fileUrl;
     const file = fd.get('file');
+    if (type === 'report' && (!file || typeof file === 'string' || !file.size)) {
+      return NextResponse.json({ error: 'Please attach a report or prescription file.' }, { status: 400 });
+    }
     if (file && file.size) {
       if (file.size > MAX) return NextResponse.json({ error: 'ফাইল ১০MB এর বেশি হতে পারবে না' }, { status: 413 });
       fileUrl = (await uploadFile(file, `dh-medical/${type}`)).secure_url;

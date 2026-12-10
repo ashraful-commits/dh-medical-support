@@ -4,7 +4,7 @@ import { Submission } from '@/lib/models';
 import { requireAdmin } from '@/lib/auth';
 
 export async function PATCH(req, { params }) {
-  if (!requireAdmin()) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  if (!(await requireAdmin())) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   try {
     const body = await req.json();
     const patch = {};
@@ -18,7 +18,7 @@ export async function PATCH(req, { params }) {
 }
 
 export async function DELETE(_, { params }) {
-  if (!requireAdmin()) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  if (!(await requireAdmin())) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   try {
     await connectDB();
     await Submission.findByIdAndDelete(params.id);

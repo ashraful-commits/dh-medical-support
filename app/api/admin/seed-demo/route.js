@@ -13,7 +13,7 @@ const demos = [
 ];
 
 export async function POST() {
-  if (!requireAdmin()) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  if (!(await requireAdmin())) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   try {
     await connectDB();
     let added = 0;

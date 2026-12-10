@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Toast from '@/components/ui/Toast';
 
-const roles = ['patient', 'caregiver', 'doctor', 'admin'];
+const roles = ['patient', 'caregiver', 'doctor', 'pharmacy', 'bloodbank', 'admin'];
 const fmtDate = (d) => d ? new Date(d).toLocaleString('en-BD') : '';
 const Icon = ({ d }) => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={d} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 
@@ -60,7 +60,7 @@ export default function AdminUsers() {
             <option value="all">All roles</option>
             {roles.map((r) => <option key={r} value={r}>{r}</option>)}
           </select>
-          <div className="note" style={{display:'flex',alignItems:'center'}}>Manage roles and account access.</div>
+          <div className="note" style={{display:'flex',alignItems:'center'}}>Promote provider logins here, then link the same email to that provider record.</div>
         </div>
         {loading ? <p className="note">Loading users...</p> : (
           <div className="table-wrap">

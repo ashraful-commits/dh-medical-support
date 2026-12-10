@@ -12,7 +12,7 @@ function orderNo() {
 
 export async function GET(req) {
   try {
-    const admin = requireAdmin();
+    const admin = await requireAdmin();
     const user = getUser();
     if (!admin && !user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     await connectDB();

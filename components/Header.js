@@ -12,6 +12,7 @@ const links = [
   ['nav.report', '/report'],
   ['nav.doctor', '/doctor'],
   ['nav.pharmacy', '/pharmacy'],
+  ['nav.blood', '/blood-bank'],
   ['nav.contact', '/contact'],
 ];
 
@@ -25,10 +26,16 @@ export default function Header() {
 
   useEffect(() => { fetch('/api/auth').then(r => r.json()).then(d => setUser(d.user)).catch(() => {}); }, []);
   useEffect(() => { setMenu(false); }, [pathname]);
+  useEffect(() => {
+    const openAuth = () => setOpen(true);
+    window.addEventListener('dh:open-auth', openAuth);
+    return () => window.removeEventListener('dh:open-auth', openAuth);
+  }, []);
 
   const logout = async () => {
     await fetch('/api/auth', { method: 'DELETE' });
     setUser(null);
+    window.dispatchEvent(new Event('dh:auth-changed'));
     if (pathname.startsWith('/admin')) window.location.href = '/';
   };
 
@@ -49,6 +56,7 @@ export default function Header() {
           {links.map(([k, h]) => (
             <Link key={k} href={h} className={pathname === h ? 'active' : ''} onClick={() => setMenu(false)}><span>{t(k)}</span></Link>
           ))}
+          {user && user.role !== 'admin' && <Link href="/chat" className={pathname.startsWith('/chat') ? 'active' : ''} onClick={() => setMenu(false)}><span>{t('nav.chats')}</span></Link>}
           {user?.role === 'admin' && <Link href="/admin" className={pathname.startsWith('/admin') ? 'active' : ''} onClick={() => setMenu(false)}><span>{t('nav.admin')}</span></Link>}
         </nav>
 
@@ -71,6 +79,6 @@ export default function Header() {
         </div>
       </div>
     </header>
-    {open && <AuthModal onClose={() => setOpen(false)} onDone={(u) => { setUser(u); setOpen(false); }} />}
+    {open && <AuthModal onClose={() => setOpen(false)} onDone={(u) => { setUser(u); setOpen(false); window.dispatchEvent(new Event('dh:auth-changed')); }} />}
   </>);
 }

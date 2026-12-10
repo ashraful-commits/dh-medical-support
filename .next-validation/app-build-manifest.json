@@ -1,0 +1,293 @@
+{
+  "pages": {
+    "/_not-found/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/app/_not-found/page-56e6553b325a290b.js"
+    ],
+    "/layout": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/css/7270f81ce421c1b7.css",
+      "static/css/a153399b9ea5c452.css",
+      "static/css/d3e383b9ef67ddcb.css",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/42-1bc8a7414e5f4a37.js",
+      "static/chunks/app/layout-2c4282bcfe90190a.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/c15bf2b0-ec9357973be8b95d.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/521-4efc48dc699173ff.js",
+      "static/chunks/9956-bc6bcf815bf3879f.js",
+      "static/chunks/42-1bc8a7414e5f4a37.js",
+      "static/chunks/app/page-6d82eec14fcd3658.js"
+    ],
+    "/blood-bank/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/521-4efc48dc699173ff.js",
+      "static/chunks/42-1bc8a7414e5f4a37.js",
+      "static/chunks/3741-f82f0f8d801a38bd.js",
+      "static/chunks/app/blood-bank/page-475e757f780adc1b.js"
+    ],
+    "/checkout/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/521-4efc48dc699173ff.js",
+      "static/chunks/42-1bc8a7414e5f4a37.js",
+      "static/chunks/app/checkout/page-83780f63c9c61b45.js"
+    ],
+    "/doctor/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/521-4efc48dc699173ff.js",
+      "static/chunks/42-1bc8a7414e5f4a37.js",
+      "static/chunks/8040-5de4e3fb4acab763.js",
+      "static/chunks/app/doctor/page-b037bb315a41e7ec.js"
+    ],
+    "/shop/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/521-4efc48dc699173ff.js",
+      "static/chunks/42-1bc8a7414e5f4a37.js",
+      "static/chunks/app/shop/page-8bba223d7a0edbf8.js"
+    ],
+    "/shop/[id]/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/521-4efc48dc699173ff.js",
+      "static/chunks/42-1bc8a7414e5f4a37.js",
+      "static/chunks/app/shop/[id]/page-68b99dc51d05958b.js"
+    ],
+    "/shop/[id]/layout": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/app/shop/[id]/layout-33405c718d83f54c.js"
+    ],
+    "/admin/blood-banks/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/app/admin/blood-banks/page-fe4b601733e4eed5.js"
+    ],
+    "/admin/layout": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/521-4efc48dc699173ff.js",
+      "static/chunks/42-1bc8a7414e5f4a37.js",
+      "static/chunks/app/admin/layout-fe60daf039109d9b.js"
+    ],
+    "/admin/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/app/admin/page-6221768d39e6eb5a.js"
+    ],
+    "/admin/doctors/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/app/admin/doctors/page-76d8f7ce8c8e323e.js"
+    ],
+    "/admin/orders/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/app/admin/orders/page-bd171bd0d31edd83.js"
+    ],
+    "/admin/pharmacies/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/app/admin/pharmacies/page-08a3c3156ca886c9.js"
+    ],
+    "/admin/products/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/app/admin/products/page-57dc8433bc56a9ed.js"
+    ],
+    "/admin/users/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/app/admin/users/page-6cc9f1d2c06ef4c6.js"
+    ],
+    "/admin/submissions/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/app/admin/submissions/page-4429c64c0b4c69ce.js"
+    ],
+    "/insurance/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/521-4efc48dc699173ff.js",
+      "static/chunks/42-1bc8a7414e5f4a37.js",
+      "static/chunks/8040-5de4e3fb4acab763.js",
+      "static/chunks/app/insurance/page-720bf8c94cf169fe.js"
+    ],
+    "/insurance/layout": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/app/insurance/layout-3b9ef0d0623cd408.js"
+    ],
+    "/contact/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/521-4efc48dc699173ff.js",
+      "static/chunks/42-1bc8a7414e5f4a37.js",
+      "static/chunks/8040-5de4e3fb4acab763.js",
+      "static/chunks/app/contact/page-77d6fc1ef9715ac4.js"
+    ],
+    "/contact/layout": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/app/contact/layout-6da3e246a7641231.js"
+    ],
+    "/report/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/521-4efc48dc699173ff.js",
+      "static/chunks/42-1bc8a7414e5f4a37.js",
+      "static/chunks/8040-5de4e3fb4acab763.js",
+      "static/chunks/app/report/page-7148982cda21d4b9.js"
+    ],
+    "/report/layout": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/app/report/layout-6be4c039192dd45e.js"
+    ],
+    "/pharmacy/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/521-4efc48dc699173ff.js",
+      "static/chunks/42-1bc8a7414e5f4a37.js",
+      "static/chunks/3741-f82f0f8d801a38bd.js",
+      "static/chunks/app/pharmacy/page-5a24b828d16aae70.js"
+    ],
+    "/pharmacy/layout": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/app/pharmacy/layout-3736af365a684451.js"
+    ],
+    "/order-success/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/521-4efc48dc699173ff.js",
+      "static/chunks/42-1bc8a7414e5f4a37.js",
+      "static/chunks/app/order-success/page-2397ec08ad3f60d4.js"
+    ],
+    "/order-success/layout": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/app/order-success/layout-1ff337e5cfb9137d.js"
+    ],
+    "/family/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/521-4efc48dc699173ff.js",
+      "static/chunks/42-1bc8a7414e5f4a37.js",
+      "static/chunks/8040-5de4e3fb4acab763.js",
+      "static/chunks/app/family/page-16c0abf8559139a1.js"
+    ],
+    "/family/layout": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/app/family/layout-e80f11609be74cc6.js"
+    ],
+    "/caregiver/page": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/3448-48ee7c8f74d6d96a.js",
+      "static/chunks/521-4efc48dc699173ff.js",
+      "static/chunks/42-1bc8a7414e5f4a37.js",
+      "static/chunks/8040-5de4e3fb4acab763.js",
+      "static/chunks/app/caregiver/page-581cdcb7d9c0922f.js"
+    ],
+    "/caregiver/layout": [
+      "static/chunks/webpack-4292985a4a52469b.js",
+      "static/chunks/fd9d1056-68d83612464859b2.js",
+      "static/chunks/2117-cdd4340c2302748b.js",
+      "static/chunks/main-app-3c9fa6cb931f607f.js",
+      "static/chunks/app/caregiver/layout-fa6ae38c0cf05297.js"
+    ]
+  }
+}

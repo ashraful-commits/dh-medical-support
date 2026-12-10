@@ -5,7 +5,7 @@ import { requireAdmin } from '@/lib/auth';
 import { uploadFile } from '@/lib/cloudinary';
 
 export async function PATCH(req, { params }) {
-  if (!requireAdmin()) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  if (!(await requireAdmin())) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   try {
     await connectDB();
     const ct = req.headers.get('content-type') || '';
@@ -38,7 +38,7 @@ export async function PATCH(req, { params }) {
 }
 
 export async function DELETE(_, { params }) {
-  if (!requireAdmin()) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  if (!(await requireAdmin())) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   try {
     await connectDB();
     await Product.findByIdAndDelete(params.id);

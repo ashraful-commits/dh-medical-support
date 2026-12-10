@@ -1,25 +1,20 @@
 'use client';
-import { useI18n } from '@/lib/i18n';
+import Link from 'next/link';
 import Header from './Header';
+import { useI18n } from '@/lib/i18n';
 
-export default function StoreShell({ title, subtitle, eyebrow, children, hideHead = false }) {
+export default function StoreShell({ children }) {
   const { t } = useI18n();
   return (
     <>
       <Header />
-      <main className="wrap page store-page">
-        {!hideHead && (
-          <header className="store-page-head">
-            <div>
-              {eyebrow && <p className="admin-kicker">{eyebrow}</p>}
-              {title && <h1>{title}</h1>}
-              {subtitle && <p className="store-page-sub">{subtitle}</p>}
-            </div>
-          </header>
-        )}
-        {children}
-      </main>
-      <footer className="foot">{t('footer.store')}</footer>
+      <main className="store-main">{children}</main>
+      <footer className="ftr">
+        <div className="wrap ftr-in">
+          <span>{t('footer.store')}</span>
+          <span className="ftr-links"><Link href="/">{t('nav.home')}</Link><Link href="/shop">{t('nav.shop')}</Link><Link href="/checkout">{t('checkout.summaryKicker')}</Link></span>
+        </div>
+      </footer>
     </>
   );
 }

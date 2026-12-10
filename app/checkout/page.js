@@ -1,7 +1,7 @@
 import StoreShell from '@/components/StoreShell';
 import Checkout from '@/components/Checkout';
 
-export const metadata = { title: 'Checkout · DH Medical Support' };
+export const metadata = { title: 'Checkout', robots: { index: false, follow: false } };
 
 export default function CheckoutPage() {
   return (

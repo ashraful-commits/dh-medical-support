@@ -1,0 +1,15 @@
+{
+  "components\\Finders.js -> @/components/PharmacyMap": {
+    "id": 5134,
+    "files": [
+      "static/chunks/d0deef33.e0722780845cf21c.js",
+      "static/chunks/5134.c010e0b8aab58e42.js"
+    ]
+  },
+  "components\\Scanner.js -> tesseract.js": {
+    "id": 5525,
+    "files": [
+      "static/chunks/5525.2b80b5580d6ae4c2.js"
+    ]
+  }
+}

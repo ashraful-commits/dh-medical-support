@@ -32,7 +32,7 @@ export async function POST(req) {
   try {
     const fd = await req.formData();
     const listingType = fd.get('listingType') === 'marketplace' ? 'marketplace' : 'own';
-    if (listingType === 'own' && !requireAdmin()) {
+    if (listingType === 'own' && !(await requireAdmin())) {
       return NextResponse.json({ error: 'Admin login required' }, { status: 403 });
     }
     const name = (fd.get('name') || '').toString().trim();

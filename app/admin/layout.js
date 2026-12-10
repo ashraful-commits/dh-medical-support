@@ -1,12 +1,15 @@
 import { redirect } from 'next/navigation';
 import Header from '@/components/Header';
-import { getUser } from '@/lib/auth';
+import { requireAdmin } from '@/lib/auth';
 
-export const metadata = { title: 'Admin Dashboard · DH Medical Support' };
+export const metadata = {
+  title: 'Admin Dashboard',
+  robots: { index: false, follow: false },
+};
 
-export default function AdminLayout({ children }) {
-  const user = getUser();
-  if (!user || user.role !== 'admin') redirect('/');
+export default async function AdminLayout({ children }) {
+  const admin = await requireAdmin();
+  if (!admin) redirect('/');
   return (
     <>
       <Header />

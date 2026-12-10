@@ -4,7 +4,7 @@ import { Submission } from '@/lib/models';
 import { requireAdmin } from '@/lib/auth';
 
 export async function GET(req) {
-  if (!requireAdmin()) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  if (!(await requireAdmin())) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   try {
     await connectDB();
     const sp = req.nextUrl?.searchParams;
