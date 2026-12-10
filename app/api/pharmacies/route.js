@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '@/lib/mongodb';
 import { Pharmacy, User } from '@/lib/models';
-import { demoPharmacies } from '@/lib/directory-demo';
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export async function GET(req) {
   try {
@@ -25,10 +24,6 @@ export async function GET(req) {
       pharmacyQuery.lean(),
       Pharmacy.countDocuments(publicFilter),
     ]);
-    if (!items.length && totalActive === 0 && params.get('all') === '1'
-      && !area && !medicine && process.env.NODE_ENV === 'development') {
-      return NextResponse.json({ items: demoPharmacies, totalActive, demoOnly: true });
-    }
     const ownerIds = items.map((item) => item.ownerUserId).filter(Boolean);
     const activeOwners = await User.find({ _id: { $in: ownerIds }, role: 'pharmacy', active: { $ne: false } }).select('_id').lean();
     const ownerSet = new Set(activeOwners.map((owner) => String(owner._id)));

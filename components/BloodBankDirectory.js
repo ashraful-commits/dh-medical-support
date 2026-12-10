@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
+import { useAuth } from '@/lib/auth-client';
 import { distanceKm } from '@/lib/distance';
 import DirectoryImage from '@/components/DirectoryImage';
 import Link from 'next/link';
@@ -23,7 +24,7 @@ function CardTabs({ id, tabs, active, onChange }) {
   );
 }
 
-function BloodBankCard({ bank, distance, t }) {
+function BloodBankCard({ bank, distance, t, canChat }) {
   const [tab, setTab] = useState('info');
   const id = `bb-${bank._id}`;
   const tabs = [['info', t('card.info')], ['groups', t('card.groups')], ['contact', t('card.contact')]];
@@ -33,9 +34,7 @@ function BloodBankCard({ bank, distance, t }) {
       <DirectoryImage src={bank.imageUrl} kind="blood" />
       <div className="blood-directory-card-top">
         <span className="blood-directory-icon" aria-hidden="true">+</span>
-        {bank.isDemo
-          ? <span className="directory-demo-badge">{t('directory.demoBadge')}</span>
-          : <span className="blood-directory-location">{[bank.area, bank.district].filter(Boolean).join(', ')}</span>}
+        <span className="blood-directory-location">{[bank.area, bank.district].filter(Boolean).join(', ')}</span>
       </div>
       <div className="blood-directory-card-content">
         <h3>{bank.name}</h3>
@@ -52,24 +51,17 @@ function BloodBankCard({ bank, distance, t }) {
           {tab === 'contact' && (
             <div className="dir-card-contact">
               {bank.phone ? <p className="dir-card-phone">{bank.phone}</p> : <span className="note">{t('pharmacy.addressUnavailable')}</span>}
-              {bank.isDemo && <p className="directory-demo-note">{t('directory.demoWarning')}</p>}
             </div>
           )}
         </div>
       </div>
       <div className="blood-directory-actions">
-        {bank.isDemo ? <>
-          <button className="btn ghost-dark" type="button" disabled>{t('pharmacy.call')}</button>
-          <button className="btn ghost-dark" type="button" disabled>{t('chat.start')}</button>
-          <button className="btn" type="button" disabled>{t('pharmacy.directions')}</button>
-        </> : <>
-          {bank.phone && <a className="btn ghost-dark" href={`tel:${bank.phone}`}>{t('pharmacy.call')} · {bank.phone}</a>}
-          {bank.chatAvailable
-            ? <Link className="btn ghost-dark" href={`/chat?providerType=bloodbank&providerId=${encodeURIComponent(bank._id)}`}>{t('chat.start')}</Link>
-            : <button className="btn ghost-dark" type="button" disabled title={t('chat.notLinked')}>{t('chat.start')}</button>}
-          {!bank.chatAvailable && <p className="chat-setup-note">{t('chat.notLinked')}</p>}
-          <a className="btn" href={directionsFor(bank)} target="_blank" rel="noreferrer">{t('pharmacy.directions')}</a>
-        </>}
+        {bank.phone && <a className="btn ghost-dark" href={`tel:${bank.phone}`}>{t('pharmacy.call')} · {bank.phone}</a>}
+        {canChat && (bank.chatAvailable
+          ? <Link className="btn ghost-dark" href={`/chat?providerType=bloodbank&providerId=${encodeURIComponent(bank._id)}`}>{t('chat.start')}</Link>
+          : <button className="btn ghost-dark" type="button" disabled title={t('chat.notLinked')}>{t('chat.start')}</button>)}
+        {canChat && !bank.chatAvailable && <p className="chat-setup-note">{t('chat.notLinked')}</p>}
+        <a className="btn" href={directionsFor(bank)} target="_blank" rel="noreferrer">{t('pharmacy.directions')}</a>
       </div>
     </article>
   );
@@ -77,6 +69,8 @@ function BloodBankCard({ bank, distance, t }) {
 
 export default function BloodBankDirectory({ nearbyOnly = false }) {
   const { t } = useI18n();
+  const { user } = useAuth();
+  const canChat = Boolean(user && ['patient', 'caregiver', 'admin'].includes(user.role));
   const [items, setItems] = useState([]);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
@@ -194,7 +188,7 @@ export default function BloodBankDirectory({ nearbyOnly = false }) {
         </div>
       ) : (
         <div className="blood-directory-grid">
-          {filtered.map(({ bank, distance }) => <BloodBankCard key={bank._id} bank={bank} distance={distance} t={t} />)}
+          {filtered.map(({ bank, distance }) => <BloodBankCard key={bank._id} bank={bank} distance={distance} t={t} canChat={canChat} />)}
         </div>
       )}
     </section>

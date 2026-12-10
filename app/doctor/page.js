@@ -1,7 +1,6 @@
 import { connectDB } from '@/lib/mongodb';
 import { Doctor, User } from '@/lib/models';
 import { DOCTOR_SPECIALTIES } from '@/lib/doctors';
-import { demoDoctors } from '@/lib/directory-demo';
 import DoctorPageContent from '@/components/DoctorPageContent';
 import { getSiteUrl } from '@/lib/site';
 
@@ -36,14 +35,11 @@ export default async function DoctorPage({ searchParams }) {
   const ownerIds = records.map((doctor) => doctor.ownerUserId).filter(Boolean);
   const activeOwners = await User.find({ _id: { $in: ownerIds }, role: 'doctor', active: { $ne: false } }).select('_id').lean();
   const ownerSet = new Set(activeOwners.map((owner) => String(owner._id)));
-  const doctors = records.length
-    ? records.map(({ ownerUserId, ...doctor }) => ({
-      ...doctor,
-      _id: doctor._id.toString(),
-      chatAvailable: Boolean(ownerUserId && ownerSet.has(String(ownerUserId))),
-    }))
-    : process.env.NODE_ENV === 'development' ? demoDoctors : [];
-  const realDoctors = doctors.filter((doctor) => !doctor.isDemo);
+  const doctors = records.map(({ ownerUserId, ...doctor }) => ({
+    ...doctor,
+    _id: doctor._id.toString(),
+    chatAvailable: Boolean(ownerUserId && ownerSet.has(String(ownerUserId))),
+  }));
   const requestedSpecialty = Array.isArray(resolvedSearchParams?.specialty) ? resolvedSearchParams.specialty[0] : resolvedSearchParams?.specialty;
   const requestedDoctorId = Array.isArray(resolvedSearchParams?.doctorId) ? resolvedSearchParams.doctorId[0] : resolvedSearchParams?.doctorId;
   const selectedDoctor = doctors.find((doctor) => doctor._id.toString() === requestedDoctorId);
@@ -52,7 +48,7 @@ export default async function DoctorPage({ searchParams }) {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Verified doctors in Bangladesh',
-    itemListElement: realDoctors.map((doctor, index) => ({
+    itemListElement: doctors.map((doctor, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       item: {
@@ -68,7 +64,7 @@ export default async function DoctorPage({ searchParams }) {
           addressCountry: 'BD',
         },
         areaServed: doctor.district,
-        ...(doctor.photoUrl ? { image: doctor.photoUrl } : {}),
+        ...(doctor.photoUrl ? { image: new URL(doctor.photoUrl, siteUrl).toString() } : {}),
         ...(doctor.languages?.length ? { knowsLanguage: doctor.languages } : {}),
       },
     })),

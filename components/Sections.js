@@ -4,8 +4,9 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useI18n } from '@/lib/i18n';
-
-const fmt = (n) => `৳ ${Number(n || 0).toLocaleString('en-BD')}`;
+import { useCart } from '@/lib/cart';
+import Toast from '@/components/ui/Toast';
+import ProductCard from '@/components/ProductCard';
 
 const services = [
   { icon: '📄', image: '/Reports%20%26%20Prescriptions.jpg', titleKey: 'svc.report.t', descKey: 'svc.report.d', href: '/report' },
@@ -36,9 +37,15 @@ const trustItems = [
 
 export default function Sections() {
   const { t } = useI18n();
+  const { add } = useCart();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [wished, setWished] = useState({});
+  const [toast, setToast] = useState(null);
   const root = useRef(null);
+
+  const onAdd = (p) => { add(p, 1); setToast({ kind: 'success', message: `${p.name} ${t('shop.added')}` }); };
+  const toggleWish = (id) => setWished((s) => ({ ...s, [id]: !s[id] }));
 
   useEffect(() => {
     fetch('/api/products?type=own&featured=1')
@@ -66,6 +73,7 @@ export default function Sections() {
 
   return (
     <div className="wrap" ref={root}>
+      <Toast kind={toast?.kind} message={toast?.message} onClose={() => setToast(null)} />
       <section className="svcs-section" aria-labelledby="services-heading">
         <h2 id="services-heading" className="sec">{t('home.services')}</h2>
         <div className="svcs">{services.map(({ icon, image, titleKey, descKey, href }) => (
@@ -145,19 +153,14 @@ export default function Sections() {
         ) : (
           <div className="prod-grid">
             {products.map((p) => (
-              <Link key={p._id} href={`/shop/${p._id}`} className="prod-card">
-                <div className="prod-media">
-                  {p.cover ? <img src={p.cover} alt={p.name} loading="lazy" /> : <div className="prod-placeholder" aria-hidden="true" />}
-                  {p.compareAtPrice > p.price && <span className="prod-badge sale">{t('shop.sale')}</span>}
-                </div>
-                <div className="prod-body">
-                  <h3 className="prod-name">{p.name}</h3>
-                  <div className="prod-price-row">
-                    <span className="prod-price">{fmt(p.price)}</span>
-                    {p.compareAtPrice > p.price && <span className="prod-old-price">{fmt(p.compareAtPrice)}</span>}
-                  </div>
-                </div>
-              </Link>
+              <ProductCard
+                key={p._id}
+                product={p}
+                wished={!!wished[p._id]}
+                onToggleWish={toggleWish}
+                onAdd={onAdd}
+                className="prod-card"
+              />
             ))}
           </div>
         )}

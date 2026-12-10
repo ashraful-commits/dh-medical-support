@@ -21,6 +21,7 @@ export default function AdminSubmissions() {
   const [type, setType] = useState('all');
   const [status, setStatus] = useState('all');
   const [open, setOpen] = useState(null);
+  const [confirmId, setConfirmId] = useState(null);
 
   const load = async () => {
     setLoading(true);
@@ -47,11 +48,11 @@ export default function AdminSubmissions() {
   };
 
   const del = async (id) => {
-    if (!confirm('Delete this submission?')) return;
     try {
       const r = await fetch(`/api/admin/submissions/${id}`, { method: 'DELETE' });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || 'Delete failed');
+      setConfirmId(null);
       setItems((prev) => prev.filter((x) => x._id !== id));
       if (open?._id === id) setOpen(null);
       setToast({ kind: 'success', message: 'Submission deleted.' });
@@ -124,7 +125,14 @@ export default function AdminSubmissions() {
                     <td>{it.fileUrl ? <a className="link" href={it.fileUrl} target="_blank" rel="noreferrer">Open</a> : <span className="note">-</span>}</td>
                     <td className="actions">
                       <button className="btn ghost-dark sm" onClick={() => setOpen(it)}>View</button>
-                      <button className="icon-btn danger" onClick={() => del(it._id)} title="Delete"><Icon d="M6 7h12l-1 13H7L6 7Zm3-3h6l1 3H8l1-3Z" /></button>
+                      {confirmId === it._id ? (
+                        <>
+                          <button type="button" className="btn sm danger" onClick={() => del(it._id)}>Confirm</button>
+                          <button type="button" className="btn ghost-dark sm" onClick={() => setConfirmId(null)}>Cancel</button>
+                        </>
+                      ) : (
+                        <button type="button" className="icon-btn danger" onClick={() => setConfirmId(it._id)} title="Delete"><Icon d="M6 7h12l-1 13H7L6 7Zm3-3h6l1 3H8l1-3Z" /></button>
+                      )}
                     </td>
                   </tr>
                 ))}

@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { connectDB } from '@/lib/mongodb';
 import { BloodBank, User } from '@/lib/models';
-import { demoBloodBanks } from '@/lib/directory-demo';
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export async function GET(req) {
   try {
@@ -17,11 +16,6 @@ export async function GET(req) {
       query.lean(),
       BloodBank.countDocuments({ active: { $ne: false } }),
     ]);
-    const hasFilters = ['division', 'district', 'area', 'group'].some((key) => p.has(key));
-    if (!items.length && totalActive === 0 && p.get('all') === '1'
-      && !hasFilters && process.env.NODE_ENV === 'development') {
-      return NextResponse.json({ items: demoBloodBanks, demoOnly: true, totalActive });
-    }
     const ownerIds = items.map((item) => item.ownerUserId).filter(Boolean);
     const activeOwners = await User.find({ _id: { $in: ownerIds }, role: 'bloodbank', active: { $ne: false } }).select('_id').lean();
     const ownerSet = new Set(activeOwners.map((owner) => String(owner._id)));

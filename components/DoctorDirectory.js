@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useI18n } from '@/lib/i18n';
+import { useAuth } from '@/lib/auth-client';
 import { DOCTOR_SPECIALTIES } from '@/lib/doctors';
 
 function CardTabs({ id, tabs, active, onChange }) {
@@ -30,14 +31,12 @@ function DoctorCardCover({ doctor, t }) {
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
       />
-      {doctor.isDemo
-        ? <span className="directory-demo-badge">{t('directory.demoBadge')}</span>
-        : <span className="doctor-verified"><span aria-hidden="true">✓</span> {t('doctor.verified')}</span>}
+      <span className="doctor-verified"><span aria-hidden="true">✓</span> {t('doctor.verified')}</span>
     </div>
   );
 }
 
-function DoctorCard({ doctor, t, onRequestAppointment }) {
+function DoctorCard({ doctor, t, canChat }) {
   const [tab, setTab] = useState('info');
   const id = `doc-${doctor._id}`;
   const tabs = [['info', t('card.info')], ['about', t('card.about')], ['contact', t('card.contact')]];
@@ -70,25 +69,14 @@ function DoctorCard({ doctor, t, onRequestAppointment }) {
         </div>
       </div>
       <div className="doctor-card-actions">
-        {doctor.isDemo ? (
-          <>
-            <p className="directory-demo-note">{t('directory.demoWarning')}</p>
-            <button className="btn" type="button" disabled>{t('doctor.appointmentLink')}</button>
-            <button className="btn ghost-dark" type="button" disabled>{t('chat.start')}</button>
-            <button className="btn ghost-dark" type="button" disabled>{t('doctor.callClinic')}</button>
-          </>
-        ) : (
-          <>
-            <Link className="btn" href={`/doctor?doctorId=${encodeURIComponent(doctor._id)}#doctor`}>
-              {t('doctor.appointmentLink')}
-            </Link>
-            {doctor.chatAvailable
-              ? <Link className="btn ghost-dark" href={`/chat?providerType=doctor&providerId=${encodeURIComponent(doctor._id)}`}>{t('chat.start')}</Link>
-              : <button className="btn ghost-dark" type="button" disabled title={t('chat.notLinked')}>{t('chat.start')}</button>}
-            {!doctor.chatAvailable && <p className="chat-setup-note">{t('chat.notLinked')}</p>}
-            <a className="btn ghost-dark" href={`tel:${doctor.phone}`}>{t('doctor.callClinic')}</a>
-          </>
-        )}
+        <Link className="btn" href={`/doctor?doctorId=${encodeURIComponent(doctor._id)}#doctor`}>
+          {t('doctor.appointmentLink')}
+        </Link>
+        {canChat && (doctor.chatAvailable
+          ? <Link className="btn ghost-dark" href={`/chat?providerType=doctor&providerId=${encodeURIComponent(doctor._id)}`}>{t('chat.start')}</Link>
+          : <button className="btn ghost-dark" type="button" disabled title={t('chat.notLinked')}>{t('chat.start')}</button>)}
+        {canChat && !doctor.chatAvailable && <p className="chat-setup-note">{t('chat.notLinked')}</p>}
+        <a className="btn ghost-dark" href={`tel:${doctor.phone}`}>{t('doctor.callClinic')}</a>
       </div>
     </article>
   );
@@ -96,6 +84,8 @@ function DoctorCard({ doctor, t, onRequestAppointment }) {
 
 export default function DoctorDirectory({ doctors, onRequestAppointment, allDoctors = false, idPrefix }) {
   const { t } = useI18n();
+  const { user } = useAuth();
+  const canChat = Boolean(user && ['patient', 'caregiver', 'admin'].includes(user.role));
   const [query, setQuery] = useState('');
   const [specialty, setSpecialty] = useState('');
   const [district, setDistrict] = useState('');
@@ -164,7 +154,7 @@ export default function DoctorDirectory({ doctors, onRequestAppointment, allDoct
       ) : (
         <div className="doctor-card-grid">
           {filtered.map((doctor) => (
-            <DoctorCard key={doctor._id} doctor={doctor} t={t} onRequestAppointment={onRequestAppointment} />
+            <DoctorCard key={doctor._id} doctor={doctor} t={t} canChat={canChat} />
           ))}
         </div>
       )}

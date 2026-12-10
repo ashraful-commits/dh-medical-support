@@ -56,7 +56,7 @@ export default function Header() {
           {links.map(([k, h]) => (
             <Link key={k} href={h} className={pathname === h ? 'active' : ''} onClick={() => setMenu(false)}><span>{t(k)}</span></Link>
           ))}
-          {user && user.role !== 'admin' && <Link href="/chat" className={pathname.startsWith('/chat') ? 'active' : ''} onClick={() => setMenu(false)}><span>{t('nav.chats')}</span></Link>}
+          {user && <Link href="/chat" className={pathname.startsWith('/chat') ? 'active' : ''} onClick={() => setMenu(false)}><span>{t('nav.chats')}</span></Link>}
           {user?.role === 'admin' && <Link href="/admin" className={pathname.startsWith('/admin') ? 'active' : ''} onClick={() => setMenu(false)}><span>{t('nav.admin')}</span></Link>}
         </nav>
 

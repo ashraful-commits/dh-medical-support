@@ -14,8 +14,8 @@ export default function AdminPharmacies() {
   const [editing, setEditing] = useState(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
-  const [seeding, setSeeding] = useState(false);
   const [locating, setLocating] = useState(false);
+  const [confirmId, setConfirmId] = useState(null);
   const [error, setError] = useState('');
   const [toast, setToast] = useState(null);
 
@@ -96,33 +96,15 @@ export default function AdminPharmacies() {
   };
 
   const remove = async (pharmacy) => {
-    if (!confirm(`Delete "${pharmacy.name}"? This cannot be undone.`)) return;
     try {
       const response = await fetch(`/api/admin/pharmacies/${pharmacy._id}`, { method: 'DELETE' });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Failed to delete pharmacy');
+      setConfirmId(null);
       setToast({ kind: 'success', message: 'Pharmacy deleted.' });
       await load();
     } catch (requestError) {
       setToast({ kind: 'error', message: requestError.message });
-    }
-  };
-
-  const addDemo = async () => {
-    setSeeding(true);
-    try {
-      const response = await fetch('/api/admin/pharmacies/demo', { method: 'POST' });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Failed to add demo pharmacies');
-      setToast({
-        kind: 'success',
-        message: data.added ? `${data.added} demo pharmacies added as hidden records.` : 'Demo pharmacies already exist.',
-      });
-      await load();
-    } catch (requestError) {
-      setToast({ kind: 'error', message: requestError.message });
-    } finally {
-      setSeeding(false);
     }
   };
 
@@ -205,9 +187,6 @@ export default function AdminPharmacies() {
           <button className="btn ghost-dark" type="button" onClick={useCurrentLocation} disabled={locating}>
             {locating ? 'Getting location...' : 'Use my current location'}
           </button>
-          {!editing && <button className="btn ghost-dark" type="button" onClick={addDemo} disabled={seeding}>
-            {seeding ? 'Adding demo pharmacies...' : 'Add demo pharmacies'}
-          </button>}
         </div>
         <p className="note">Use the current-location button while at the pharmacy, or enter its map coordinates. It requests your browser location.</p>
       </form>
@@ -229,14 +208,20 @@ export default function AdminPharmacies() {
                     <td>{pharmacy.latitude}, {pharmacy.longitude}</td>
                     <td>{(pharmacy.medicines || []).join(', ') || '—'}</td>
                     <td>
-                      {pharmacy.isDemo && <span className="status processing">demo</span>}
-                      <span className={`status ${pharmacy.active === false ? 'cancelled' : 'delivered'}`} style={{ marginLeft: pharmacy.isDemo ? 6 : 0 }}>
+                      <span className={`status ${pharmacy.active === false ? 'cancelled' : 'delivered'}`}>
                         {pharmacy.active === false ? 'hidden' : 'visible'}
                       </span>
                     </td>
                     <td className="actions">
                       <button className="btn ghost-dark sm" type="button" onClick={() => edit(pharmacy)}>Edit</button>
-                      <button className="btn ghost-dark sm danger" type="button" onClick={() => remove(pharmacy)}>Delete</button>
+                      {confirmId === pharmacy._id ? (
+                        <>
+                          <button className="btn sm danger" type="button" onClick={() => remove(pharmacy)}>Confirm</button>
+                          <button className="btn ghost-dark sm" type="button" onClick={() => setConfirmId(null)}>Cancel</button>
+                        </>
+                      ) : (
+                        <button className="btn ghost-dark sm danger" type="button" onClick={() => setConfirmId(pharmacy._id)}>Delete</button>
+                      )}
                     </td>
                   </tr>
                 ))}

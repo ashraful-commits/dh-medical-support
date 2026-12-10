@@ -24,7 +24,7 @@ export default function AdminProducts() {
   const [files, setFiles] = useState(null);
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(null);
-  const [seeding, setSeeding] = useState(false);
+  const [confirmId, setConfirmId] = useState(null);
 
   const show = (kind, message) => setToast({ kind, message });
 
@@ -83,25 +83,14 @@ export default function AdminProducts() {
     } catch (e) { show('error', e.message); }
   };
   const del = async (p) => {
-    if (!confirm(`Delete "${p.name}"? This cannot be undone.`)) return;
     try {
       const r = await fetch(`/api/admin/products/${p._id}`, { method: 'DELETE' });
       const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Delete failed');
+      setConfirmId(null);
       show('success', 'Product deleted.');
       load();
     } catch (e) { show('error', e.message); }
   };
-  const seedDemo = async () => {
-    setSeeding(true);
-    try {
-      const r = await fetch('/api/admin/seed-demo', { method: 'POST' });
-      const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Seed failed');
-      show('success', d.added ? `${d.added} demo products added.` : 'Demo products already exist.');
-      load();
-    } catch (e) { show('error', e.message); }
-    finally { setSeeding(false); }
-  };
-
   return (
     <div className="admin-stack">
       <Toast kind={toast?.kind} message={toast?.message} onClose={() => setToast(null)} />
@@ -169,7 +158,6 @@ export default function AdminProducts() {
         </div>
         <div className="form-actions">
           <button className="btn" disabled={busy}>{busy ? 'Saving...' : editing ? 'Update product' : 'Add product'}</button>
-          {!editing && <button type="button" className="btn ghost-dark" onClick={seedDemo} disabled={seeding}>{seeding ? 'Adding demos...' : 'Add demo products'}</button>}
         </div>
       </form>
       ) : (
@@ -205,7 +193,14 @@ export default function AdminProducts() {
                       <button className="icon-btn" onClick={() => edit(p)} title="Edit"><Icon d={icons.edit} /></button>
                       <button className="icon-btn" onClick={() => toggle(p, { active: p.active === false })} title={p.active === false ? 'Show' : 'Hide'}><Icon d={icons.eye} /></button>
                       <button className="icon-btn" onClick={() => toggle(p, { featured: !p.featured })} title="Toggle featured"><Icon d={icons.plus} /></button>
-                      <button className="icon-btn danger" onClick={() => del(p)} title="Delete"><Icon d={icons.trash} /></button>
+                      {confirmId === p._id ? (
+                        <>
+                          <button type="button" className="btn sm danger" onClick={() => del(p)}>Confirm</button>
+                          <button type="button" className="btn ghost-dark sm" onClick={() => setConfirmId(null)}>Cancel</button>
+                        </>
+                      ) : (
+                        <button type="button" className="icon-btn danger" onClick={() => setConfirmId(p._id)} title="Delete"><Icon d={icons.trash} /></button>
+                      )}
                     </td>
                   </tr>
                 ))}

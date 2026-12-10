@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
+import { useAuth } from '@/lib/auth-client';
 import DirectoryImage from '@/components/DirectoryImage';
 import Link from 'next/link';
 
@@ -22,7 +23,7 @@ function CardTabs({ id, tabs, active, onChange }) {
   );
 }
 
-function PharmacyCard({ pharmacy, t }) {
+function PharmacyCard({ pharmacy, t, canChat }) {
   const [tab, setTab] = useState('info');
   const id = `ph-${pharmacy._id}`;
   const tabs = [['info', t('card.info')], ['medicines', t('card.medicines')], ['contact', t('card.contact')]];
@@ -34,9 +35,7 @@ function PharmacyCard({ pharmacy, t }) {
         <span className="pharmacy-directory-icon" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 21V7.5L12 3l8 4.5V21M9 21v-6h6v6M9 9h6M12 6v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </span>
-        {pharmacy.isDemo
-          ? <span className="directory-demo-badge">{t('directory.demoBadge')}</span>
-          : <span className={`pharmacy-license-badge ${pharmacy.licenseVerified ? 'verified' : 'unverified'}`}>{pharmacy.licenseVerified ? t('pharmacy.verifiedLicense') : t('pharmacy.licenseUnverified')}</span>}
+        <span className={`pharmacy-license-badge ${pharmacy.licenseVerified ? 'verified' : 'unverified'}`}>{pharmacy.licenseVerified ? t('pharmacy.verifiedLicense') : t('pharmacy.licenseUnverified')}</span>
       </div>
       <div className="pharmacy-directory-card-content">
         <h3>{pharmacy.name}</h3>
@@ -59,24 +58,17 @@ function PharmacyCard({ pharmacy, t }) {
           {tab === 'contact' && (
             <div className="dir-card-contact">
               {pharmacy.phone ? <p className="dir-card-phone">{pharmacy.phone}</p> : <span className="note">{t('pharmacy.addressUnavailable')}</span>}
-              {pharmacy.isDemo && <p className="directory-demo-note">{t('directory.demoWarning')}</p>}
             </div>
           )}
         </div>
       </div>
       <div className="pharmacy-directory-actions">
-        {pharmacy.isDemo ? <>
-          <button className="btn ghost-dark" type="button" disabled>{t('pharmacy.call')}</button>
-          <button className="btn ghost-dark" type="button" disabled>{t('chat.start')}</button>
-          <button className="btn" type="button" disabled>{t('pharmacy.directions')}</button>
-        </> : <>
-          {pharmacy.phone && <a className="btn ghost-dark" href={`tel:${pharmacy.phone}`}>{t('pharmacy.call')}</a>}
-          {pharmacy.chatAvailable
-            ? <Link className="btn ghost-dark" href={`/chat?providerType=pharmacy&providerId=${encodeURIComponent(pharmacy._id)}`}>{t('chat.start')}</Link>
-            : <button className="btn ghost-dark" type="button" disabled title={t('chat.notLinked')}>{t('chat.start')}</button>}
-          {!pharmacy.chatAvailable && <p className="chat-setup-note">{t('chat.notLinked')}</p>}
-          <a className="btn" href={directionsFor(pharmacy)} target="_blank" rel="noreferrer">{t('pharmacy.directions')}</a>
-        </>}
+        {pharmacy.phone && <a className="btn ghost-dark" href={`tel:${pharmacy.phone}`}>{t('pharmacy.call')}</a>}
+        {canChat && (pharmacy.chatAvailable
+          ? <Link className="btn ghost-dark" href={`/chat?providerType=pharmacy&providerId=${encodeURIComponent(pharmacy._id)}`}>{t('chat.start')}</Link>
+          : <button className="btn ghost-dark" type="button" disabled title={t('chat.notLinked')}>{t('chat.start')}</button>)}
+        {canChat && !pharmacy.chatAvailable && <p className="chat-setup-note">{t('chat.notLinked')}</p>}
+        <a className="btn" href={directionsFor(pharmacy)} target="_blank" rel="noreferrer">{t('pharmacy.directions')}</a>
       </div>
     </article>
   );
@@ -84,6 +76,8 @@ function PharmacyCard({ pharmacy, t }) {
 
 export default function PharmacyDirectory() {
   const { t } = useI18n();
+  const { user } = useAuth();
+  const canChat = Boolean(user && ['patient', 'caregiver', 'admin'].includes(user.role));
   const [items, setItems] = useState([]);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
@@ -159,7 +153,7 @@ export default function PharmacyDirectory() {
         </div>
       ) : (
         <div className="pharmacy-directory-grid">
-          {filtered.map((pharmacy) => <PharmacyCard key={pharmacy._id} pharmacy={pharmacy} t={t} />)}
+          {filtered.map((pharmacy) => <PharmacyCard key={pharmacy._id} pharmacy={pharmacy} t={t} canChat={canChat} />)}
         </div>
       )}
     </section>

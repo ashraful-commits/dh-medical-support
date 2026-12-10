@@ -14,6 +14,7 @@ export default function AdminBloodBanks() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [locating, setLocating] = useState(false);
+  const [confirmId, setConfirmId] = useState(null);
   const [error, setError] = useState('');
   const [toast, setToast] = useState(null);
 
@@ -103,11 +104,11 @@ export default function AdminBloodBanks() {
   };
 
   const remove = async (bank) => {
-    if (!confirm(`Delete "${bank.name}"? This cannot be undone.`)) return;
     try {
       const response = await fetch(`/api/admin/blood-banks/${bank._id}`, { method: 'DELETE' });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Failed to delete blood bank');
+      setConfirmId(null);
       setToast({ kind: 'success', message: 'Blood bank deleted.' });
       await load();
     } catch (requestError) {
@@ -211,7 +212,14 @@ export default function AdminBloodBanks() {
                       <td><span className={`status ${bank.active === false ? 'cancelled' : 'delivered'}`}>{bank.active === false ? 'Hidden' : 'Public'}</span></td>
                       <td className="actions">
                         <button className="btn ghost-dark sm" type="button" onClick={() => edit(bank)}>Edit</button>
-                        <button className="btn ghost-dark sm danger" type="button" onClick={() => remove(bank)}>Delete</button>
+                        {confirmId === bank._id ? (
+                          <>
+                            <button className="btn sm danger" type="button" onClick={() => remove(bank)}>Confirm</button>
+                            <button className="btn ghost-dark sm" type="button" onClick={() => setConfirmId(null)}>Cancel</button>
+                          </>
+                        ) : (
+                          <button className="btn ghost-dark sm danger" type="button" onClick={() => setConfirmId(bank._id)}>Delete</button>
+                        )}
                       </td>
                     </tr>
                   ))}
