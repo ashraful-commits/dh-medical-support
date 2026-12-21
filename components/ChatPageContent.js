@@ -6,8 +6,11 @@ import { useI18n } from '@/lib/i18n';
 export default function ChatPageContent() {
   const { t } = useI18n();
   return (
-    <PageShell title={t('chat.title')} subtitle={t('chat.subtitle')}>
-      <ChatWorkspace />
+    <PageShell title={t('chat.title')}>
+      <p className="sub chat-page-sub">{t('chat.subtitle')}</p>
+      <div className="chat-page-wrap">
+        <ChatWorkspace />
+      </div>
     </PageShell>
   );
 }

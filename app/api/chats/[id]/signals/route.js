@@ -13,7 +13,7 @@ export async function GET(request, { params }) {
     if (!mongoose.isValidObjectId(params.id)) return NextResponse.json({ error: 'Invalid chat.' }, { status: 400 });
     await connectDB();
     const conversation = await ChatConversation.findById(params.id).select('patientId providerUserId hiddenFor').lean();
-    if (!conversation || !isConversationParticipant(conversation, user._id) || conversation.hiddenFor.includes(String(user._id))) {
+    if (!conversation || !isConversationParticipant(conversation, user._id) || (conversation.hiddenFor || []).includes(String(user._id))) {
       return NextResponse.json({ error: 'Chat not found.' }, { status: 404 });
     }
     if (String(conversation.providerUserId) === String(user._id) && !(await isCurrentProviderAccount(conversation))) {
@@ -64,7 +64,7 @@ export async function POST(request, { params }) {
     }
     await connectDB();
     const conversation = await ChatConversation.findById(params.id);
-    if (!conversation || !isConversationParticipant(conversation, user._id) || conversation.hiddenFor.includes(String(user._id))) {
+    if (!conversation || !isConversationParticipant(conversation, user._id) || (conversation.hiddenFor || []).includes(String(user._id))) {
       return NextResponse.json({ error: 'Chat not found.' }, { status: 404 });
     }
     if (!(await isCurrentProviderAccount(conversation))) {

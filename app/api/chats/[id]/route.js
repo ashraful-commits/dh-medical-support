@@ -14,7 +14,7 @@ export async function DELETE(_, { params }) {
     if (!conversation || !isConversationParticipant(conversation, user._id)) {
       return NextResponse.json({ error: 'Chat not found.' }, { status: 404 });
     }
-    if (!conversation.hiddenFor.includes(String(user._id))) {
+    if (!(conversation.hiddenFor || []).includes(String(user._id))) {
       conversation.hiddenFor.push(String(user._id));
       await conversation.save();
     }

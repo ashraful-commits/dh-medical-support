@@ -95,7 +95,8 @@ export default function AdminChatHistory() {
               {messages.length ? messages.map((message) => (
                 <article className="admin-chat-message" key={message._id}>
                   <div><strong>{senderName(message.senderId)}</strong><time>{new Date(message.createdAt).toLocaleString()}</time></div>
-                  <p>{message.body}</p>
+                  {message.body ? <p>{message.body}</p> : null}
+                  {message.fileUrl ? <p><a href={message.fileUrl} target="_blank" rel="noreferrer">📎 {message.fileName || 'Attachment'}</a></p> : null}
                 </article>
               )) : <p className="note">No messages have been sent in this conversation.</p>}
             </div>

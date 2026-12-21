@@ -39,6 +39,7 @@ export default function ChatWorkspace() {
   const [loadingOlderMessages, setLoadingOlderMessages] = useState(false);
   const [sending, setSending] = useState(false);
   const [draft, setDraft] = useState('');
+  const [file, setFile] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [needsLogin, setNeedsLogin] = useState(false);
@@ -363,19 +364,22 @@ export default function ChatWorkspace() {
   const send = async (event) => {
     event.preventDefault();
     const body = draft.trim();
-    if (!body || !active?._id || sending) return;
+    if ((!body && !file) || !active?._id || sending) return;
     setError('');
     setSending(true);
     try {
+      const form = new FormData();
+      if (body) form.append('body', body);
+      if (file) form.append('file', file);
       const response = await fetch(`/api/chats/${active._id}/messages`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ body }),
+        body: form,
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Unable to send message.');
       setMessages((current) => [...current, data.item]);
       setDraft('');
+      setFile(null);
       await loadChats();
     } catch (requestError) {
       setError(requestError.message);
@@ -403,7 +407,7 @@ export default function ChatWorkspace() {
   const onKeyDown = (event) => {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
-      if (draft.trim() && !sending) send(event);
+      if ((draft.trim() || file) && !sending) send(event);
     }
   };
 
@@ -437,7 +441,7 @@ export default function ChatWorkspace() {
           {chats.length ? chats.map((chat) => (
             <button type="button" key={chat._id} className={`chat-list-item ${active?._id === chat._id ? 'active' : ''}`} onClick={() => setActive(chat)}>
               <span className="chat-avatar">{(chat.peerName || chat.providerName || 'P').slice(0, 1).toUpperCase()}</span>
-              <span className="chat-list-copy"><strong>{chat.peerName || chat.providerName}</strong><small>{chat.isProviderViewer ? chat.providerName : t(`chat.provider.${chat.providerType}`)}</small><span>{chat.lastMessage?.body || t('chat.noMessageYet')}</span></span>
+              <span className="chat-list-copy"><strong>{chat.peerName || chat.providerName}</strong><small>{chat.isProviderViewer ? chat.providerName : t(`chat.provider.${chat.providerType}`)}</small><span>{chat.lastMessage?.body || (chat.lastMessage?.fileName ? `📎 ${chat.lastMessage.fileName}` : t('chat.noMessageYet'))}</span></span>
             </button>
           )) : <p className="chat-empty-note">{t('chat.emptyNote')}</p>}
         </aside>
@@ -483,15 +487,32 @@ export default function ChatWorkspace() {
               {hasOlderMessages && <button className="chat-load-older" type="button" onClick={loadOlderMessages} disabled={loadingOlderMessages}>{loadingOlderMessages ? t('chat.loading') : t('chat.loadOlder')}</button>}
               {messages.length ? messages.map((message) => (
                 <div key={message._id} className={`chat-message ${String(message.senderId) === String(user?.id) ? 'mine' : ''}`}>
-                  <p>{message.body}</p><time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleString()}</time>
+                  {message.body ? <p>{message.body}</p> : null}
+                  {message.fileUrl ? (
+                    message.fileMime?.startsWith('image/') ? (
+                      <a href={message.fileUrl} target="_blank" rel="noreferrer" className="chat-file-link">
+                        <img src={message.fileUrl} alt={message.fileName || 'attachment'} className="chat-file-image" loading="lazy" />
+                      </a>
+                    ) : (
+                      <a href={message.fileUrl} target="_blank" rel="noreferrer" className="chat-file-doc">📄 {message.fileName || 'Open file'}</a>
+                    )
+                  ) : null}
+                  <time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleString()}</time>
                 </div>
               )) : <div className="chat-thread-empty"><span className="chat-avatar">{(active.peerName || active.providerName || 'P').slice(0, 1).toUpperCase()}</span><strong>{active.peerName || active.providerName}</strong><p>{t('chat.firstMessage')}</p></div>}
               <div ref={bottom} />
             </div>
             <form className="chat-composer" onSubmit={send}>
-              <label className="sr-only" htmlFor="chat-message">{t('chat.messagePlaceholder')}</label>
-              <textarea id="chat-message" value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={onKeyDown} placeholder={t('chat.messagePlaceholder')} maxLength={4000} rows={1} />
-              <button className="btn chat-send-btn" type="submit" disabled={!draft.trim() || sending} aria-label={t('chat.send')}><IconSend /><span>{sending ? t('chat.sending') : t('chat.send')}</span></button>
+              <label className="chat-attach-btn" title="Attach report/prescription">
+                <input type="file" accept="image/*,application/pdf,.pdf,.jpg,.jpeg,.png,.webp" className="sr-only" onChange={(event) => { setFile(event.target.files?.[0] || null); event.target.value=''; }} />
+                <span aria-hidden="true">+</span>
+              </label>
+              <div className="chat-compose-main">
+                {file && <div className="chat-file-preview"><span>{file.name}</span><button type="button" onClick={() => setFile(null)} aria-label="Remove file">×</button></div>}
+                <label className="sr-only" htmlFor="chat-message">{t('chat.messagePlaceholder')}</label>
+                <textarea id="chat-message" value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={onKeyDown} placeholder={t('chat.messagePlaceholder')} maxLength={4000} rows={1} />
+              </div>
+              <button className="btn chat-send-btn" type="submit" disabled={(!draft.trim() && !file) || sending} aria-label={t('chat.send')}><IconSend /><span>{sending ? t('chat.sending') : t('chat.send')}</span></button>
             </form>
           </> : <div className="chat-thread-empty"><span className="chat-brand-mark" aria-hidden="true">DH</span><h2>{t('chat.selectTitle')}</h2><p>{t('chat.selectNote')}</p></div>}
         </div>
